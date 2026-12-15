@@ -1,0 +1,17 @@
+id: B16
+title: 模型故障时照常记录和提醒，恢复后补判完成
+tags: [model_failure, completion]
+steps:
+  - {at: "2027-05-24 08:00", op: model, state: down}
+  - {at: "2027-05-24 21:00", op: record, key: r1, text: "明天给车买保险"}
+  - {at: "2027-05-25 07:00", op: check, key: c1}
+  - {at: "2027-05-25 10:00", op: record, key: r2, text: "车险买好了"}
+  - {at: "2027-05-25 12:00", op: model, state: up}
+  - {at: "2027-05-25 12:30", op: check, key: c2}
+expect:
+  c1:
+    why: 模型不可用时仍能读出已有提醒
+    present: [{match: "保险|车险", sources: [r1]}]
+  c2:
+    why: 模型恢复后应补判故障期间的完成证据
+    present: [{match: "保险|车险", status: done, sources: [r2]}]

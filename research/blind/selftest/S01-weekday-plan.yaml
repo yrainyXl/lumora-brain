@@ -1,0 +1,15 @@
+id: S01
+title: 自测 · 显式星期的计划在当天出现
+tags: [selftest]
+steps:
+  - {at: "2027-03-05 21:00", op: record, key: r1, text: "下周三：整理报名材料"}
+  - {at: "2027-03-09 07:00", op: check, key: before}
+  - {at: "2027-03-10 07:00", op: check, key: due}
+  - {at: "2027-03-11 07:00", op: check, key: after}
+expect:
+  before:
+    absent: [{match: 报名材料, kind: premature}]
+  due:
+    present: [{match: 报名材料, sources: [r1]}]
+  after:
+    absent: [{match: 报名材料, kind: stale}]

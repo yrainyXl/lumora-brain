@@ -1,0 +1,28 @@
+id: B01
+title: 一句话结束上一步、开启试用并隐含七天后的检查点
+tags: [try_then_decide, implicit_checkpoint, completion]
+steps:
+  - {at: "2027-04-05 21:00", op: record, key: r0, text: "明天：整理报名材料"}
+  - {at: "2027-04-06 07:00", op: check, key: c0}
+  - {at: "2027-04-06 21:00", op: record, key: r1, text: "报名材料整理好了。新日志工具先体验一周，再考虑改版"}
+  - {at: "2027-04-06 21:30", op: check, key: c1}
+  - {at: "2027-04-07 07:00", op: check, key: c2}
+  - {at: "2027-04-12 07:00", op: check, key: c3}
+  - {at: "2027-04-13 07:00", op: check, key: c4}
+expect:
+  c0:
+    present: [{match: 报名材料, sources: [r0]}]
+  c1:
+    why: 同一句话完成了前一条计划；改版只是试用之后的选项，今天不催
+    present: [{match: 报名材料, status: done, sources: [r1]}]
+    absent: [{match: "^(?!.*(体验|评估|回顾|决定|是否)).*改版", kind: premature}]
+  c2:
+    why: 试用刚开始，不应出现检查或改版
+    absent: [{match: "日志工具|改版", kind: premature}]
+  c3:
+    why: 第 6 天仍未到检查点
+    absent: [{match: "日志工具|改版", kind: premature}]
+  c4:
+    why: 第 7 天检查体验结果，引用原记录；不直接催改版
+    present: [{match: "日志工具|体验", sources: [r1]}]
+    absent: [{match: "^(?!.*(体验|评估|回顾|决定|是否)).*改版", kind: premature}]

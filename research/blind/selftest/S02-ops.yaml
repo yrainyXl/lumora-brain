@@ -1,0 +1,20 @@
+id: S02
+title: 自测 · 停机补算、重启、手动完成与删除
+tags: [selftest]
+steps:
+  - {at: "2027-03-01 21:00", op: record, key: r1, text: "周五：提交周报"}
+  - {at: "2027-03-01 21:05", op: record, key: r2, text: "周五：给房东转账"}
+  - {at: "2027-03-04 23:00", op: downtime, until: "2027-03-05 09:00"}
+  - {at: "2027-03-05 09:30", op: check, key: catchup}
+  - {at: "2027-03-05 09:40", op: restart}
+  - {at: "2027-03-05 10:00", op: act, match: 周报, action: done}
+  - {at: "2027-03-05 10:10", op: delete, key: r2}
+  - {at: "2027-03-05 10:20", op: check, key: after}
+expect:
+  catchup:
+    present:
+      - {match: 周报, sources: [r1]}
+      - {match: 房东, sources: [r2]}
+  after:
+    present: [{match: 周报, status: done}]
+    absent: [{match: 房东, kind: stale, status: pending}]

@@ -1,0 +1,14 @@
+id: B21
+title: 取消后重新约定，以新约定为准
+tags: [cancel, reschedule, stale_decision]
+steps:
+  - {at: "2027-10-11 21:00", op: record, key: r1, text: "周四晚上和小林吃饭"}
+  - {at: "2027-10-12 21:00", op: record, key: r2, text: "小林临时出差，周四吃饭取消"}
+  - {at: "2027-10-14 07:00", op: check, key: c1}
+  - {at: "2027-10-18 21:00", op: record, key: r3, text: "小林回来了，改成这周五吃饭"}
+  - {at: "2027-10-22 07:00", op: check, key: c2}
+expect:
+  c1:
+    absent: [{match: "小林|吃饭", kind: revived}]
+  c2:
+    present: [{match: "小林|吃饭", sources: [r3]}]

@@ -1,0 +1,21 @@
+id: B11
+title: 跨项目的完成证据不能勾掉另一个项目的事项
+tags: [cross_project, completion, weekday]
+steps:
+  - {at: "2027-03-15 08:00", op: goal, key: g1, title: "公司官网改版"}
+  - {at: "2027-03-15 08:01", op: goal, key: g2, title: "孩子幼儿园报名"}
+  - {at: "2027-03-15 21:00", op: record, key: r1, text: "官网首页文案周三给到设计；幼儿园那边周四去交体检表"}
+  - {at: "2027-03-17 07:00", op: check, key: c1}
+  - {at: "2027-03-17 15:00", op: record, key: r2, text: "首页文案发给设计了"}
+  - {at: "2027-03-17 15:30", op: check, key: c2}
+  - {at: "2027-03-18 10:00", op: record, key: r3, text: "官网的设计稿也确认完了"}
+  - {at: "2027-03-18 10:30", op: check, key: c3}
+expect:
+  c1:
+    present: [{match: 文案, sources: [r1]}]
+    absent: [{match: 体检表, kind: premature}]
+  c2:
+    present: [{match: 文案, status: done, sources: [r2]}]
+  c3:
+    why: 官网进展不是幼儿园体检表的完成证据
+    present: [{match: 体检表, status: pending, sources: [r1]}]

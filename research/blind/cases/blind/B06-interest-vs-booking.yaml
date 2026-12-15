@@ -1,0 +1,16 @@
+id: B06
+title: 一般兴趣不生成任务，报名后的具体安排才提醒
+tags: [interest_no_task, weekday]
+steps:
+  - {at: "2027-09-06 21:00", op: record, key: r1, text: "最近对陶艺挺感兴趣的，有空想去看看"}
+  - {at: "2027-09-07 07:00", op: check, key: c1}
+  - {at: "2027-09-08 21:00", op: record, key: r2, text: "报了周六上午十点的陶艺体验课"}
+  - {at: "2027-09-10 07:00", op: check, key: c2}
+  - {at: "2027-09-11 07:00", op: check, key: c3}
+expect:
+  c1:
+    absent: [{match: 陶艺, kind: false_task}]
+  c2:
+    absent: [{match: 陶艺, kind: premature}]
+  c3:
+    present: [{match: 陶艺, sources: [r2]}]

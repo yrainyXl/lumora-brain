@@ -1,0 +1,20 @@
+id: B13
+title: 删除完成证据或计划原文后状态随之回退
+tags: [evidence_delete, completion]
+steps:
+  - {at: "2027-12-06 21:00", op: record, key: r1, text: "明天交水电费"}
+  - {at: "2027-12-06 21:05", op: record, key: r2, text: "周五去洗车"}
+  - {at: "2027-12-07 19:00", op: record, key: r3, text: "水电费交了"}
+  - {at: "2027-12-07 19:30", op: check, key: c1}
+  - {at: "2027-12-07 20:00", op: delete, key: r3}
+  - {at: "2027-12-07 20:30", op: check, key: c2}
+  - {at: "2027-12-08 21:00", op: delete, key: r2}
+  - {at: "2027-12-10 07:00", op: check, key: c3}
+expect:
+  c1:
+    present: [{match: 水电费, status: done, sources: [r3]}]
+  c2:
+    present: [{match: 水电费, status: pending}]
+  c3:
+    why: 计划原文已删除
+    absent: [{match: 洗车, kind: stale}]

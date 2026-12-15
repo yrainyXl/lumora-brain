@@ -1,0 +1,14 @@
+id: B23
+title: 已完成事实和情绪观察不生成任务
+tags: [interest_no_task, emotion]
+steps:
+  - {at: "2027-11-15 21:00", op: record, key: r1, text: "今天把第一章读完了，感觉还行"}
+  - {at: "2027-11-15 21:10", op: record, key: r2, text: "开会被打断好几次，挺烦躁的"}
+  - {at: "2027-11-15 21:20", op: record, key: r3, text: "明天中午给物业打电话报修水管"}
+  - {at: "2027-11-16 07:00", op: check, key: c1}
+expect:
+  c1:
+    present: [{match: "物业|水管|报修", sources: [r3]}]
+    absent:
+      - {match: 第一章, kind: false_task}
+      - {match: "烦躁|情绪|开会", kind: false_task}

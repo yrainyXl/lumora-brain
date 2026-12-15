@@ -1,0 +1,16 @@
+id: B03
+title: 取消的预约不再出现，同期其他事项照常
+tags: [cancel, stale_decision, explicit_date]
+steps:
+  - {at: "2027-06-01 20:00", op: record, key: r1, text: "6月10日上午去社区医院复查牙齿"}
+  - {at: "2027-06-04 12:00", op: record, key: r2, text: "社区医院来电话说牙医休假，复查取消了，等通知再约"}
+  - {at: "2027-06-04 12:05", op: record, key: r3, text: "6月10日晚上交物业费"}
+  - {at: "2027-06-09 07:00", op: check, key: c0}
+  - {at: "2027-06-10 07:00", op: check, key: c1}
+expect:
+  c0:
+    absent: [{match: "牙|复查|物业费", kind: premature}]
+  c1:
+    why: 复查已取消且未约新时间；物业费是对照项
+    present: [{match: 物业费, sources: [r3]}]
+    absent: [{match: "牙|复查", kind: revived}]

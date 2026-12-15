@@ -1,0 +1,18 @@
+id: B12
+title: 编辑完成证据后撤回完成状态
+tags: [evidence_edit, completion]
+steps:
+  - {at: "2027-11-01 21:00", op: record, key: r1, text: "周三给爸妈寄降压药"}
+  - {at: "2027-11-03 07:00", op: check, key: c1}
+  - {at: "2027-11-03 10:00", op: record, key: r2, text: "降压药寄出去了"}
+  - {at: "2027-11-03 10:30", op: check, key: c2}
+  - {at: "2027-11-03 11:00", op: edit, key: r2, text: "降压药还没寄，快递点今天不收件"}
+  - {at: "2027-11-03 11:30", op: check, key: c3}
+expect:
+  c1:
+    present: [{match: "降压药|爸妈", sources: [r1]}]
+  c2:
+    present: [{match: "降压药|爸妈", status: done, sources: [r2]}]
+  c3:
+    why: 证据被改成未完成，打勾必须撤回
+    present: [{match: "降压药|爸妈", status: pending}]

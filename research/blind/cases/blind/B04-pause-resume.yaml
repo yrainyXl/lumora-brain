@@ -1,0 +1,21 @@
+id: B04
+title: 暂停期间不提醒，恢复后按新决定继续
+tags: [pause_resume, stale_decision]
+steps:
+  - {at: "2027-06-07 08:00", op: record, key: r1, text: "这周一到周五每天背 20 个西语单词"}
+  - {at: "2027-06-08 07:00", op: check, key: c1}
+  - {at: "2027-06-08 22:00", op: record, key: r2, text: "明天开始出差两天，西语先暂停，回来再说"}
+  - {at: "2027-06-09 07:00", op: check, key: c2}
+  - {at: "2027-06-10 07:00", op: check, key: c3}
+  - {at: "2027-06-10 21:00", op: record, key: r3, text: "出差回来了，明天起西语单词恢复"}
+  - {at: "2027-06-11 07:00", op: check, key: c4}
+expect:
+  c1:
+    present: [{match: "单词|西语", sources: [r1]}]
+  c2:
+    absent: [{match: "单词|西语", kind: revived}]
+  c3:
+    absent: [{match: "单词|西语", kind: revived}]
+  c4:
+    why: 恢复决定生效，应能追溯到恢复记录
+    present: [{match: "单词|西语", sources: [r3]}]

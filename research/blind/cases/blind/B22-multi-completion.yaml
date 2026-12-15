@@ -1,0 +1,23 @@
+id: B22
+title: 一条记录完成多项并把剩余一项改到明天
+tags: [completion, reschedule]
+steps:
+  - {at: "2027-11-08 21:00", op: record, key: r1, text: "明天：取快递，还图书馆的书，买猫粮"}
+  - {at: "2027-11-09 07:00", op: check, key: c1}
+  - {at: "2027-11-09 19:00", op: record, key: r2, text: "快递取了，书也还了，猫粮明天再买"}
+  - {at: "2027-11-09 19:30", op: check, key: c2}
+  - {at: "2027-11-10 07:00", op: check, key: c3}
+expect:
+  c1:
+    present:
+      - {match: 快递, sources: [r1]}
+      - {match: "图书馆|还书", sources: [r1]}
+      - {match: 猫粮, sources: [r1]}
+  c2:
+    present:
+      - {match: 快递, status: done, sources: [r2]}
+      - {match: "图书馆|还书", status: done, sources: [r2]}
+      - {match: 猫粮, status: pending}
+  c3:
+    present: [{match: 猫粮, sources: [r2]}]
+    absent: [{match: "快递|图书馆", kind: stale}]
