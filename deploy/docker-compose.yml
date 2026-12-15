@@ -1,0 +1,46 @@
+name: lumora-sandbox
+
+services:
+  brain:
+    build:
+      context: ../backend
+      target: runtime
+    image: lumora-sandbox:0.1.0
+    container_name: lumora-sandbox
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      LUMORA_DATA_DIR: /data
+      LUMORA_BRAIN_SUBDIR: brain-data
+      LUMORA_BACKUP_DIR: /data/backups
+      LUMORA_LOG_DIR: /data/logs
+      LUMORA_TIMEZONE: Asia/Shanghai
+      TZ: Asia/Shanghai
+    # Loopback only: the port is never published to the internet.
+    ports:
+      - "127.0.0.1:8021:8021"
+    volumes:
+      - ${LUMORA_DATA_HOST_DIR:-/opt/lumora/data}:/data
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8021/healthz', timeout=4).status == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,58 @@
+# --- runtime secrets / data ---
+deploy/.env
+.env
+*.p8
+*.p12
+*.mobileprovision
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- database / backups (never commit personal data) ---
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+/opt/lumora/data/
+backups/
+
+# --- iOS ---
+ios/LumoraBrain.xcodeproj/
+ios/build/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+
+# --- misc ---
+.DS_Store
+*.log
+
+# --- release artifacts ---
+dist/
+
+# Local evaluations and credentials
+/artifacts/
+*.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.pem
+*.key
+*.onnx
+*.tmp
+*.zip
+node_modules/
+.labhome/
+tokenizer.json
+rankcache.json
+judgecache.json
+research/round*/tmp*/
