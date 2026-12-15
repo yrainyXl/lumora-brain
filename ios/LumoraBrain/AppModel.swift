@@ -266,6 +266,44 @@ final class AppModel: ObservableObject {
         DraftStore.save(text: text, requestID: DraftStore.requestID)
     }
 
+    /// Client for the feature stores (sleep, reading); nil when not configured.
+    func featureClient() -> APIClient? {
+        try? makeClient()
+    }
+
+    /// Saves a voice transcript as a normal record through the existing POST /api/v1/records.
+    /// If it cannot be sent, the text is kept in the capture draft so nothing is lost.
+    @discardableResult
+    func saveVoiceRecord(_ transcript: String) async -> Bool {
+        let text = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return false }
+        do {
+            let record = try await makeClient().createRecord(content: text, requestID: UUID())
+            records.insert(record, at: 0)
+            Task {
+                await refreshPending()
+                try? await Task.sleep(for: .seconds(4))
+                guard isConfigured else { return }
+                await refreshPending()
+            }
+            return true
+        } catch {
+            let joined = captureText.isEmpty ? text : captureText + "\n" + text
+            updateDraft(joined)
+            captureState = .failed(isConfigured ? "语音未发送，已放进草稿" : "未连接服务器，语音已放进草稿")
+            return false
+        }
+    }
+
+    /// Full-text search used by the chat page until a chat endpoint exists.
+    func searchHits(_ query: String) async -> [SearchHit] {
+        do {
+            return try await makeClient().searchRecords(query, limit: 5)
+        } catch {
+            return []
+        }
+    }
+
     // MARK: - Goals
 
     func createGoal(

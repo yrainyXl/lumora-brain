@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Brain · iPhone 定稿设计（浅色 / 深色）</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="today" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8 15l2.5 2.5L16 12.5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01" stroke-width="3"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5dfc"/><stop offset="1" stop-color="#ffb547"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <h1>Lumora Brain · iPhone 设计（第 2 版，已被第 3 版取代）</h1>
+  <p>本版改动：<b>睡眠和今日提醒分开</b>，“今天”页只有快速记录和今日提醒，睡眠打卡、睡眠中计时和历史都在“睡眠”页。<b>设置改为独立标签页</b>。底部是原生 TabView，共 4 个标签：今天 / 睡眠 / 目标 / 设置。外观跟随系统，下面两排分别是浅色和深色。</p>
+  <p>处于睡眠中时，打开 App 直接进入“睡眠”页，“睡眠”标签的月亮图标变为实心。其他页面不显示睡眠信息。示例数据为虚构。</p>
+  <table class="spec">
+    <tr><th>标签</th><th>内容</th><th>对应代码</th></tr>
+    <tr><td>今天</td><td>记一笔入口 + 今日提醒（进度、完成项原位打勾、详情、新建、下拉刷新）</td><td>CaptureView + RemindersView 合并为 TodayView，复用 DaySummary / ReminderRow / ReminderDetailView</td></tr>
+    <tr><td>睡眠</td><td>打卡卡片（未睡：睡觉打卡；睡眠中：计时 + 起床打卡）+ 近 7 晚 + 逐晚列表</td><td>新增 SleepView</td></tr>
+    <tr><td>目标</td><td>不变</td><td>GoalsView</td></tr>
+    <tr><td>设置</td><td>连接、外观、通知、睡眠、服务器 AI 状态（只读）、数据、关于、退出登录</td><td>SettingsView 从 sheet 改为标签页，增加外观和通知分组</td></tr>
+  </table>
+</header>
+
+<template id="screens">
+  <!-- ① 今天 -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span class="num">21:48</span><span class="bat"></span></div>
+      <div class="body">
+        <div class="hd"><div><div class="hi">12月15日 周二</div><div class="t">今天</div></div><div class="btns"><span class="round"><svg class="i"><use href="#plus"/></svg></span></div></div>
+        <div class="card compose"><span class="pen"><svg class="i"><use href="#pen"/></svg></span>记下一个想法，或刚才发生的事</div>
+        <div class="card">
+          <div class="lbl"><span>今日提醒</span><span>2 / 5</span></div>
+          <div class="prog"><div class="bar"><i></i></div><span>还剩 3 项</span></div>
+          <div style="margin-top:6px">
+            <div class="ri done"><div class="cb"><svg class="i" style="stroke-width:3.5"><use href="#check"/></svg></div><div><div class="tt">早上自我监测</div><div class="mt">已完成 · 08:42</div></div></div>
+            <div class="ri"><div class="cb"></div><div><div class="tt">吉他练习 20 分钟</div><div class="mt">本周计划 · 周二</div></div></div>
+            <div class="ri done"><div class="cb"><svg class="i" style="stroke-width:3.5"><use href="#check"/></svg></div><div><div class="tt">整理报名材料</div><div class="mt">已完成 · 11:05</div></div></div>
+            <div class="ri"><div class="cb"></div><div><div class="tt">新日志工具体验第 3 天</div><div class="mt">体验一周后再考虑改版</div></div></div>
+            <div class="ri"><div class="cb"></div><div><div class="tt">给房东回电话</div><div class="mt">18:00</div></div><span class="pill">已过时间</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab on"><svg class="i"><use href="#today"/></svg>今天<span class="badge">3</span></div>
+        <div class="tab"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+        <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+        <div class="tab"><svg class="i"><use href="#gear"/></svg>设置</div>
+      </div>
+      <div class="homeind"></div>
+    </div></div>
+    <div class="cap"><b>① 今天</b>：只有记一笔和今日提醒，不显示睡眠。右上角 ＋ 新建手动提醒（与现在一致）。已完成项留在原位打勾，角标只计剩余项。</div>
+  </div>
+
+  <!-- ② 快速记录 -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span class="num">21:49</span><span class="bat"></span></div>
+      <div class="body">
+        <div class="hd"><div><div class="hi">12月15日 周二</div><div class="t">今天</div></div></div>
+        <div class="dimmer"></div>
+        <div class="qsheet">
+          <div class="grab"></div>
+          <div class="qnav"><span class="c">取消</span><span class="m">记一笔</span><span class="s">保存</span></div>
+          <div class="ta">吉他今天只练了 10 分钟，手指有点疼，明天继续<span class="caret"></span></div>
+          <div class="qrow"><span class="chip">草稿会自动保留</span><span>未同步也不会丢</span></div>
+        </div>
+        <div class="kb"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><span class="m"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="m"></span></div><div><span class="m"></span><span class="m"></span><span class="w"></span><span class="m"></span></div></div>
+      </div>
+      <div class="homeind"></div>
+    </div></div>
+    <div class="cap"><b>② 快速记录</b>：点“记下一个想法”打开系统 sheet，自动弹出键盘。沿用 CaptureComposer 的草稿、重试和“已保存 / 未同步”状态，保存后关闭并刷新今日清单。</div>
+  </div>
+
+  <!-- ③ 睡眠（未睡） -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span class="num">22:30</span><span class="bat"></span></div>
+      <div class="body">
+        <div class="hd"><div><div class="hi">按入睡当晚归日</div><div class="t">睡眠</div></div><div class="btns"><span class="round"><svg class="i"><use href="#plus"/></svg></span></div></div>
+        <div class="card checkin">
+          <div class="q">准备睡了？</div>
+          <div class="bigmoon"><svg class="i"><use href="#moon"/></svg>睡觉打卡</div>
+          <div class="last">昨晚 <b class="num">23:52 → 07:20</b> · <b class="num">7 小时 28 分</b></div>
+        </div>
+        <div class="card">
+          <div class="lbl"><span>最近 7 晚 · 入睡到起床</span><a>补录</a></div>
+          <div class="chart">
+            <div class="crow"><span>12/14</span><div class="ctrack"><div class="cbar" style="left:23.9%;width:62.2%"></div></div></div>
+            <div class="crow"><span>12/13</span><div class="ctrack"><div class="cbar" style="left:30.7%;width:60.3%"></div></div></div>
+            <div class="crow"><span>12/12</span><div class="ctrack"><div class="cbar" style="left:18.8%;width:63.2%"></div></div></div>
+            <div class="crow"><span>12/11</span><div class="ctrack"><div class="cbar" style="left:36.1%;width:59.7%"></div></div></div>
+            <div class="crow"><span>12/10</span><div class="ctrack"><div class="cbar miss" style="left:24.7%;width:18%"></div></div></div>
+            <div class="crow"><span>12/09</span><div class="ctrack"><div class="cbar" style="left:20.8%;width:63.2%"></div></div></div>
+            <div class="crow"><span>12/08</span><div class="ctrack"><div class="cbar" style="left:26.4%;width:62.5%"></div></div></div>
+            <div class="caxis"><div></div><div><span>21:00</span><span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span></div></div>
+          </div>
+        </div>
+        <div class="card" style="padding-top:6px;padding-bottom:6px">
+          <div class="hrow"><span class="d">12/14 周一</span><span class="r num">23:52 → 07:20</span><span class="du num">7:28</span></div>
+          <div class="hrow"><span class="d">12/13 周日</span><span class="r num">00:41 → 07:55</span><span class="du num">7:14</span></div>
+          <div class="hrow miss"><span class="d">12/10 周四</span><span class="r num">23:58 → —</span><span class="du">补起床时间</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="i"><use href="#today"/></svg>今天<span class="badge">3</span></div>
+        <div class="tab on"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+        <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+        <div class="tab"><svg class="i"><use href="#gear"/></svg>设置</div>
+      </div>
+      <div class="homeind"></div>
+    </div></div>
+    <div class="cap"><b>③ 睡眠（睡前）</b>：最上面是“睡觉打卡”大按钮和上一晚的结果，下面是近 7 晚的时间窗口条和逐晚列表（可以往下滚动）。右上角 ＋ 补录一晚，列表左滑可编辑或删除。</div>
+  </div>
+
+  <!-- ④ 睡眠中 -->
+  <div class="shot">
+    <div class="phone"><div class="screen sleeping">
+      <div class="island"></div>
+      <div class="status"><span class="num">07:12</span><span class="bat"></span></div>
+      <div class="body">
+        <div class="hd"><div><div class="hi">12月16日 周三</div><div class="t">睡眠</div></div></div>
+        <div class="ringwrap">
+          <svg width="210" height="210" viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" stroke="var(--track)" stroke-width="12" fill="none"/><circle cx="105" cy="105" r="92" stroke="url(#ringG)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="537 578" transform="rotate(-90 105 105)"/></svg>
+          <div class="mid"><div class="a">睡眠中</div><div class="b num">7:26</div><div class="c">23:46 开始</div></div>
+        </div>
+        <div class="kv"><div><div class="k">入睡打卡</div><div class="v num">23:46</div></div><div><div class="k">现在</div><div class="v num">07:12</div></div></div>
+        <div class="bigwake"><svg class="i"><use href="#sun"/></svg> 起床打卡</div>
+        <div class="ghost">修改入睡时间 · 取消这次打卡</div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="i"><use href="#today"/></svg>今天<span class="badge">3</span></div>
+        <div class="tab on"><svg class="i" style="fill:currentColor"><use href="#moon"/></svg>睡眠</div>
+        <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+        <div class="tab"><svg class="i"><use href="#gear"/></svg>设置</div>
+      </div>
+      <div class="homeind"></div>
+    </div></div>
+    <div class="cap"><b>④ 睡眠中</b>：睡眠页顶部换成计时环（8 小时一圈，只显示进度，不是目标）。醒来打开 App 直接落在这一页，大号“起床打卡”按下后立即禁用，避免连点。“睡眠”标签的月亮图标为实心。</div>
+  </div>
+
+  <!-- ⑤ 设置 -->
+  <div class="shot">
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span class="num">21:52</span><span class="bat"></span></div>
+      <div class="body">
+        <div class="hd"><div><div class="t">设置</div></div></div>
+        <div class="sec-t">连接</div>
+        <div class="glist">
+          <div class="gr"><span class="ic" style="background:#0a84ff"><svg class="i"><use href="#server"/></svg></span>服务器<span class="v">brain.example.com <span class="chev"><svg class="i"><use href="#chev"/></svg></span></span></div>
+          <div class="gr"><span class="ic" style="background:#8e8e93"><svg class="i"><use href="#key"/></svg></span>访问令牌<span class="v">已存于钥匙串 <span class="chev"><svg class="i"><use href="#chev"/></svg></span></span></div>
+          <div class="gr" style="font-size:13px"><span class="ok">● 连接正常</span><span class="v" style="color:var(--accent)">测试连接</span></div>
+        </div>
+        <div class="sec-t">外观与通知</div>
+        <div class="glist">
+          <div class="gr"><span class="ic" style="background:#5856d6"><svg class="i"><use href="#half"/></svg></span>外观<span class="seg3"><span class="on">跟随系统</span><span>浅色</span><span>深色</span></span></div>
+          <div class="gr"><span class="ic" style="background:#ff3b30"><svg class="i"><use href="#bell"/></svg></span>提醒通知<span class="toggle"></span></div>
+          <div class="gr"><span class="ic" style="background:#3d4466"><svg class="i"><use href="#moon"/></svg></span>睡眠中直达睡眠页<span class="toggle"></span></div>
+        </div>
+        <div class="sec-t">服务器能力（只读）</div>
+        <div class="glist">
+          <div class="gr"><span class="ic" style="background:#af52de"><svg class="i"><use href="#spark"/></svg></span>AI 分析<span class="v">已开启 · 服务器决定</span></div>
+          <div class="gr"><span class="ic" style="background:#30b0a0"><svg class="i"><use href="#doc"/></svg></span>记录存储<span class="v">Markdown + SQLite</span></div>
+        </div>
+        <div class="foot-note">睡眠打卡只做记录，不参与 AI 分析。服务器地址与令牌只保存在本机钥匙串，令牌请勿截图或分享。</div>
+        <div class="glist">
+          <div class="gr">版本<span class="v">0.2.0</span></div>
+          <div class="gr red">退出登录</div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tab"><svg class="i"><use href="#today"/></svg>今天<span class="badge">3</span></div>
+        <div class="tab"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+        <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+        <div class="tab on"><svg class="i"><use href="#gear"/></svg>设置</div>
+      </div>
+      <div class="homeind"></div>
+    </div></div>
+    <div class="cap"><b>⑤ 设置</b>：独立标签页，用原生分组列表。服务器和令牌点进去编辑（沿用现有“保存并验证”）；外观可以手动固定为浅色或深色；AI 状态来自 <code>/meta</code>，只显示不修改；退出登录前仍会二次确认。</div>
+  </div>
+</template>
+
+<section class="theme"><h2>浅色模式 <span>系统外观为浅色时</span></h2><div class="row light" id="row-light"></div></section>
+<section class="theme"><h2>深色模式 <span>系统外观为深色时</span></h2><div class="row dark" id="row-dark"></div></section>
+
+<footer>
+  <p><b>实现要点</b>：配色写成 Assets 中带 Any / Dark 两套值的颜色；“外观”设置用 <code>.preferredColorScheme</code> 覆盖系统外观。标签栏使用系统 TabView 和 <code>.badge()</code>。睡眠页读取 <code>GET /api/v1/sleep/current</code>，离线时先在本地记下打卡并显示“未同步”。行为细节见 docs/SLEEP.md。AI 主动功能的设想见 <a href="ai-future.html">ai-future.html</a>，App 图标见 <a href="../app-icon/index.html">app-icon</a>。</p>
+</footer>
+
+<script>
+  const tpl = document.getElementById('screens');
+  for (const id of ['row-light', 'row-dark']) document.getElementById(id).appendChild(tpl.content.cloneNode(true));
+</script>
+</body>
+</html>

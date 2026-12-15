@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Brain · iPhone 界面设计稿（三版对比）</title>
+<style>
+  :root { --page:#eef0f3; --ink:#1d1f24; --sub:#6b7079; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif; }
+  header.top { padding:32px 40px 8px; max-width:1500px; margin:0 auto; }
+  header.top h1 { font-size:26px; margin:0 0 6px; }
+  header.top p { margin:4px 0; color:var(--sub); font-size:14px; line-height:1.6; }
+  nav.jump { display:flex; gap:8px; margin:16px 0 0; flex-wrap:wrap; }
+  nav.jump a { text-decoration:none; color:var(--ink); background:#fff; border:1px solid #d9dce1;
+    padding:6px 14px; border-radius:999px; font-size:13px; }
+  table.cmp { border-collapse:collapse; margin:20px 0 4px; font-size:13px; background:#fff; border-radius:12px; overflow:hidden; }
+  table.cmp th, table.cmp td { padding:9px 14px; border-bottom:1px solid #eceef1; text-align:left; vertical-align:top; }
+  table.cmp th { background:#f6f7f9; font-weight:600; }
+  section.variant { max-width:1500px; margin:28px auto 8px; padding:0 40px; }
+  .vhead { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .vhead h2 { margin:0; font-size:22px; }
+  .vhead .tag { font-size:12px; padding:3px 10px; border-radius:999px; background:#fff; border:1px solid #d9dce1; color:var(--sub); }
+  .vdesc { color:var(--sub); font-size:14px; line-height:1.65; max-width:1100px; margin:8px 0 0; }
+  .vdesc b { color:var(--ink); }
+  .row { display:flex; gap:28px; overflow-x:auto; padding:22px 4px 26px; }
+  .shot { flex:0 0 auto; }
+  .shot .cap { font-size:13px; color:var(--sub); margin:12px 4px 0; max-width:340px; line-height:1.5; }
+  .shot .cap b { color:var(--ink); }
+
+  /* ---------- 手机外框 ---------- */
+  .phone { width:340px; height:736px; border-radius:50px; padding:10px; background:#111; position:relative;
+    box-shadow:0 18px 40px rgba(20,24,35,.18), 0 2px 6px rgba(20,24,35,.15); }
+  .screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  .island { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:96px; height:28px; border-radius:20px; background:#000; z-index:20; }
+  .status { height:46px; flex:0 0 46px; display:flex; justify-content:space-between; align-items:flex-end; padding:0 28px 6px; font-size:14px; font-weight:600; z-index:10; }
+  .status .bat { display:inline-block; width:22px; height:11px; border:1.5px solid currentColor; border-radius:3px; position:relative; opacity:.9; vertical-align:-1px; }
+  .status .bat::after { content:""; position:absolute; inset:1.5px; right:5px; background:currentColor; border-radius:1px; }
+  .home { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); width:118px; height:4.5px; border-radius:3px; background:currentColor; opacity:.85; z-index:30; }
+  .body { flex:1; overflow:hidden; position:relative; }
+  svg.i { width:1em; height:1em; vertical-align:-0.13em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* ================= A · 原生「今天」中心 ================= */
+  .A .screen { background:#f2f2f7; color:#000; }
+  .A .navbar { padding:4px 18px 8px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .A .navbar h3 { font-size:30px; margin:0; font-weight:700; letter-spacing:.3px; }
+  .A .navbar .date { font-size:13px; color:#8a8a8e; margin-bottom:2px; }
+  .A .navbar .btn { color:#0a84ff; font-size:20px; }
+  .A .grp { background:#fff; border-radius:12px; margin:0 14px 14px; overflow:hidden; }
+  .A .grp-title { font-size:12.5px; color:#6d6d72; margin:0 30px 6px; text-transform:none; }
+  .A .composer { padding:12px 14px 10px; }
+  .A .composer .ph { color:#a1a1a6; font-size:15px; height:48px; }
+  .A .composer .bar { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#8a8a8e; }
+  .A .pbtn { background:#0a84ff; color:#fff; font-size:13.5px; font-weight:600; padding:6px 16px; border-radius:999px; }
+  .A .pbtn.dim { background:#d1d1d6; color:#fff; }
+  .A .sleepcard { display:flex; align-items:center; gap:12px; padding:12px 14px; }
+  .A .sleepcard .ic { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font-size:18px; }
+  .A .sleepcard .t1 { font-size:15px; font-weight:600; }
+  .A .sleepcard .t2 { font-size:12.5px; color:#8a8a8e; margin-top:2px; }
+  .A .sleepcard .go { margin-left:auto; }
+  .A .rem { display:flex; gap:11px; padding:10px 14px; border-top:.5px solid #e5e5ea; align-items:flex-start; }
+  .A .rem:first-child { border-top:0; }
+  .A .rem .ck { font-size:21px; color:#c7c7cc; margin-top:-1px; }
+  .A .rem.done .ck { color:#30b0a0; }
+  .A .rem .tt { font-size:15px; font-weight:500; }
+  .A .rem.done .tt { color:#8a8a8e; }
+  .A .rem .st { font-size:12px; color:#8a8a8e; margin-top:3px; }
+  .A .rem.done .st { color:#30b0a0; font-weight:500; }
+  .A .rem .chev { margin-left:auto; color:#c7c7cc; font-size:13px; margin-top:3px; }
+  .A .sum { display:flex; align-items:center; gap:12px; padding:2px 30px 10px; }
+  .A .ring { width:38px; height:38px; }
+  .A .sum .s1 { font-size:15px; font-weight:600; }
+  .A .sum .s2 { font-size:12px; color:#8a8a8e; }
+  .A .tabbar { flex:0 0 78px; background:rgba(249,249,249,.94); border-top:.5px solid #d1d1d6; display:flex; justify-content:space-around; padding-top:7px; }
+  .A .tab { display:flex; flex-direction:column; align-items:center; font-size:10px; color:#8e8e93; gap:3px; width:70px; }
+  .A .tab svg { font-size:22px; }
+  .A .tab.on { color:#0a84ff; }
+  .A .badge { position:absolute; margin-left:16px; margin-top:-3px; background:#ff3b30; color:#fff; font-size:10px; border-radius:9px; padding:0 5px; line-height:16px; }
+  .A .night { background:#14182b; color:#fff; }
+  .A .night .t2 { color:#a7accb; }
+  .A .wakebtn { background:#ffd66b; color:#1d1a10; font-weight:700; font-size:14px; padding:8px 16px; border-radius:999px; }
+  .A .hist-row { display:flex; align-items:center; padding:11px 14px; border-top:.5px solid #e5e5ea; font-size:14px; }
+  .A .hist-row:first-child { border-top:0; }
+  .A .hist-row .d { width:70px; color:#3c3c43; }
+  .A .hist-row .r { color:#8a8a8e; font-size:13px; }
+  .A .hist-row .dur { margin-left:auto; font-weight:600; }
+  .A .hist-row.miss .dur { color:#ff9500; font-weight:500; font-size:13px; }
+  .A .seg { display:flex; background:#e3e3e8; border-radius:9px; padding:2px; margin:4px 14px 14px; font-size:13px; }
+  .A .seg div { flex:1; text-align:center; padding:5px 0; border-radius:7px; color:#3c3c43; }
+  .A .seg .on { background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); font-weight:600; }
+  .A .alert { position:absolute; inset:0; background:rgba(0,0,0,.32); display:flex; align-items:flex-end; z-index:40; }
+  .A .sheet { background:#f2f2f7; width:100%; border-radius:14px 14px 0 0; padding:18px 16px 34px; }
+  .A .sheet h4 { margin:0 0 4px; font-size:17px; text-align:center; }
+  .A .sheet p { margin:0 0 14px; font-size:13px; color:#6d6d72; text-align:center; line-height:1.5; }
+  .A .sheet .opt { background:#fff; border-radius:12px; padding:13px; text-align:center; font-size:16px; color:#0a84ff; margin-bottom:8px; }
+  .A .sheet .opt.b { font-weight:600; }
+  .A .wheel { display:flex; justify-content:center; gap:30px; background:#fff; border-radius:12px; padding:8px 0; margin-bottom:10px; font-size:20px; color:#c7c7cc; }
+  .A .wheel div { display:flex; flex-direction:column; align-items:center; line-height:30px; }
+  .A .wheel .sel { color:#000; font-weight:500; }
+
+  /* ================= B · 手账时间轴（单页） ================= */
+  .B .screen { background:#f7f2e9; color:#2c2620; font-family:"Songti SC", "STSong", Georgia, serif; }
+  .B .sans { font-family:-apple-system, "PingFang SC", sans-serif; }
+  .B .hd { padding:6px 22px 10px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .B .hd .day { font-size:34px; font-weight:700; line-height:1; }
+  .B .hd .wk { font-size:13px; color:#8d8174; margin-top:6px; }
+  .B .hd .menu { display:flex; gap:14px; font-size:20px; color:#8d8174; }
+  .B .pills { display:flex; gap:6px; padding:0 22px 12px; font-size:12.5px; }
+  .B .pills span { padding:4px 11px; border-radius:999px; border:1px solid #e3d9c8; color:#8d8174; }
+  .B .pills .on { background:#2c2620; color:#f7f2e9; border-color:#2c2620; }
+  .B .tl { position:relative; padding:0 18px 0 22px; }
+  .B .tl::before { content:""; position:absolute; left:61px; top:6px; bottom:0; width:1px; background:#e0d5c3; }
+  .B .ev { display:flex; gap:12px; padding:7px 0; align-items:flex-start; position:relative; }
+  .B .ev .tm { width:30px; font-size:11.5px; color:#a3968a; text-align:right; padding-top:3px; flex:0 0 30px; }
+  .B .ev .dot { width:13px; height:13px; border-radius:50%; border:1.5px solid #c9b9a1; background:#f7f2e9; margin-top:3px; flex:0 0 13px; z-index:1; display:grid; place-items:center; font-size:9px; color:#fff; }
+  .B .ev.done .dot { background:#7a9a6a; border-color:#7a9a6a; }
+  .B .ev .tx { font-size:15px; line-height:1.45; }
+  .B .ev.done .tx { color:#8d8174; }
+  .B .ev .meta { font-size:11.5px; color:#a3968a; margin-top:1px; }
+  .B .ev.done .meta { color:#7a9a6a; }
+  .B .ev.rec .tx { font-size:14px; color:#5a5046; font-style:italic; }
+  .B .ev.sleep .dot { background:#3d4466; border-color:#3d4466; }
+  .B .ev.now .tm { color:#c0573e; font-weight:600; }
+  .B .ev.now .dot { border-color:#c0573e; background:#c0573e; }
+  .B .nowline { position:absolute; left:52px; right:18px; border-top:1px dashed #c0573e; }
+  .B .dock { position:absolute; left:12px; right:12px; bottom:26px; display:flex; gap:8px; align-items:center; z-index:15; }
+  .B .input { flex:1; background:#fffdf8; border:1px solid #e3d9c8; border-radius:24px; padding:11px 16px; font-size:14.5px; color:#a3968a; box-shadow:0 4px 14px rgba(80,60,30,.08); }
+  .B .moon { width:46px; height:46px; border-radius:50%; background:#2f3557; color:#ffe7a8; display:grid; place-items:center; font-size:20px; box-shadow:0 4px 14px rgba(30,30,60,.25); }
+  .B .fade { position:absolute; left:0; right:0; bottom:0; height:110px; background:linear-gradient(transparent, #f7f2e9 55%); z-index:12; }
+  /* 睡眠中全屏 */
+  .B .nightscr { background:radial-gradient(120% 80% at 50% 0%, #2a2f52, #0e1022 70%); color:#e9e4d6; }
+  .B .nightscr .center { text-align:center; padding-top:70px; }
+  .B .nightscr .lab { font-size:14px; color:#a9a6c7; letter-spacing:4px; }
+  .B .nightscr .big { font-size:66px; font-weight:300; margin:16px 0 4px; font-family:-apple-system, "PingFang SC"; letter-spacing:1px; }
+  .B .nightscr .since { font-size:14px; color:#a9a6c7; }
+  .B .stars { position:absolute; inset:0; background-image:radial-gradient(1.2px 1.2px at 20% 20%, #fff8, transparent), radial-gradient(1px 1px at 70% 12%, #fff9, transparent), radial-gradient(1.4px 1.4px at 84% 34%, #fff6, transparent), radial-gradient(1px 1px at 35% 44%, #fff5, transparent), radial-gradient(1.2px 1.2px at 12% 62%, #fff6, transparent), radial-gradient(1px 1px at 62% 58%, #fff7, transparent); }
+  .B .slide { position:absolute; left:28px; right:28px; bottom:96px; height:62px; border-radius:31px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); display:flex; align-items:center; padding:5px; font-family:-apple-system, "PingFang SC"; }
+  .B .slide .knob { width:52px; height:52px; border-radius:50%; background:#ffe7a8; color:#3a3010; display:grid; place-items:center; font-size:22px; }
+  .B .slide .txt { flex:1; text-align:center; color:#d9d4c3; font-size:15px; margin-right:52px; }
+  .B .nightscr .foot { position:absolute; bottom:52px; left:0; right:0; text-align:center; font-size:12.5px; color:#8b88aa; font-family:-apple-system, "PingFang SC"; }
+  .B .strip { padding:4px 18px 0; }
+  .B .strip h5 { margin:6px 4px 10px; font-size:15px; }
+  .B .night-row { display:grid; grid-template-columns:62px 1fr 58px; align-items:center; gap:8px; padding:7px 4px; font-size:13px; border-bottom:1px dashed #e3d9c8; }
+  .B .night-row .d { color:#5a5046; }
+  .B .night-row .track { position:relative; height:12px; background:#efe7d9; border-radius:6px; }
+  .B .night-row .bar { position:absolute; top:0; bottom:0; background:#3d4466; border-radius:6px; }
+  .B .night-row .bar.miss { background:repeating-linear-gradient(45deg, #d2c3ab 0 4px, #efe7d9 4px 8px); }
+  .B .night-row .dur { text-align:right; font-family:-apple-system, "PingFang SC"; font-weight:600; }
+  .B .night-row.miss .dur { color:#c0573e; font-weight:500; font-size:12px; }
+  .B .axis { display:grid; grid-template-columns:62px 1fr 58px; gap:8px; padding:0 4px 4px; font-size:10.5px; color:#a3968a; font-family:-apple-system; }
+  .B .axis div:nth-child(2) { display:flex; justify-content:space-between; }
+  .B .detail { margin:14px 22px 0; padding:12px 14px; background:#fffdf8; border:1px solid #e3d9c8; border-radius:12px; font-size:13px; line-height:1.7; }
+  .B .detail .k { color:#a3968a; display:inline-block; width:56px; }
+  .B .detail .edit { color:#c0573e; float:right; font-family:-apple-system; }
+  .B .backbar { padding:2px 18px 6px; display:flex; justify-content:space-between; color:#8d8174; font-size:15px; font-family:-apple-system, "PingFang SC"; }
+
+  /* ================= C · 深色卡片 + 中央快记 ================= */
+  .C .screen { background:#0d0f14; color:#eef0f5; }
+  .C .hd { padding:6px 18px 12px; display:flex; justify-content:space-between; align-items:center; }
+  .C .hd .hi { font-size:13px; color:#7d8496; }
+  .C .hd .t { font-size:24px; font-weight:700; margin-top:2px; }
+  .C .avatar { width:34px; height:34px; border-radius:50%; background:#1d212b; display:grid; place-items:center; color:#9aa2b5; font-size:16px; }
+  .C .card { background:#171a22; border-radius:20px; margin:0 14px 12px; padding:14px 16px; border:1px solid #20242f; }
+  .C .card .lbl { font-size:12px; color:#7d8496; letter-spacing:.5px; display:flex; justify-content:space-between; }
+  .C .sleep-cta { display:flex; align-items:center; gap:14px; margin-top:10px; }
+  .C .sleep-cta .big { font-size:30px; font-weight:700; }
+  .C .sleep-cta .sm { font-size:12.5px; color:#7d8496; margin-top:2px; }
+  .C .moonbtn { margin-left:auto; background:linear-gradient(135deg, #6d5dfc, #9a6cff); color:#fff; font-weight:600; font-size:14px; padding:10px 16px; border-radius:14px; display:flex; gap:6px; align-items:center; }
+  .C .sunbtn { margin-left:auto; background:linear-gradient(135deg, #ffb547, #ff8a3d); color:#1e1206; font-weight:700; font-size:14px; padding:10px 16px; border-radius:14px; display:flex; gap:6px; align-items:center; }
+  .C .prog { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .C .prog .bar { flex:1; height:6px; background:#262a36; border-radius:3px; overflow:hidden; }
+  .C .prog .bar i { display:block; height:100%; width:40%; background:#3ddc97; border-radius:3px; }
+  .C .prog span { font-size:12.5px; color:#9aa2b5; }
+  .C .ri { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #20242f; }
+  .C .ri:first-of-type { border-top:0; }
+  .C .ri .cb { width:22px; height:22px; border-radius:7px; border:2px solid #3a4050; flex:0 0 22px; display:grid; place-items:center; font-size:13px; }
+  .C .ri.done .cb { background:#3ddc97; border-color:#3ddc97; color:#0d0f14; }
+  .C .ri .tt { font-size:14.5px; }
+  .C .ri.done .tt { color:#6c7385; }
+  .C .ri .mt { font-size:11.5px; color:#7d8496; margin-top:2px; }
+  .C .ri.done .mt { color:#3ddc97; }
+  .C .ri .pill { margin-left:auto; font-size:11px; color:#ffb547; background:#2a2316; padding:2px 8px; border-radius:6px; }
+  .C .tabbar { position:absolute; left:14px; right:14px; bottom:24px; height:64px; border-radius:24px; background:rgba(30,34,44,.92); border:1px solid #2a2f3c; display:flex; align-items:center; justify-content:space-around; z-index:15; backdrop-filter:blur(10px); }
+  .C .tb { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; color:#6c7385; width:52px; }
+  .C .tb svg { font-size:21px; }
+  .C .tb.on { color:#eef0f5; }
+  .C .plus { width:54px; height:54px; border-radius:18px; background:#eef0f5; color:#0d0f14; display:grid; place-items:center; font-size:26px; margin-top:-26px; box-shadow:0 6px 18px rgba(0,0,0,.5); }
+  .C .bdg { position:absolute; margin:-2px 0 0 14px; background:#ff5a5f; color:#fff; font-size:9.5px; border-radius:8px; padding:0 4px; line-height:15px; }
+  /* 快记 sheet */
+  .C .dim { position:absolute; inset:0; background:rgba(0,0,0,.55); z-index:25; }
+  .C .qsheet { position:absolute; left:0; right:0; bottom:0; background:#171a22; border-radius:26px 26px 0 0; padding:10px 18px 30px; z-index:26; border-top:1px solid #262a36; }
+  .C .grab { width:38px; height:5px; border-radius:3px; background:#3a4050; margin:0 auto 12px; }
+  .C .qsheet .ta { background:#0f1218; border:1px solid #262a36; border-radius:14px; height:132px; padding:12px; font-size:15px; line-height:1.55; }
+  .C .caret { display:inline-block; width:2px; height:18px; background:#6d5dfc; vertical-align:-3px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .C .qrow { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; color:#7d8496; }
+  .C .chip { background:#20242f; color:#c6cbd8; padding:6px 10px; border-radius:10px; font-size:12.5px; }
+  .C .save { margin-left:auto; background:#eef0f5; color:#0d0f14; font-weight:700; font-size:14px; padding:8px 18px; border-radius:12px; }
+  .C .kb { position:absolute; left:0; right:0; bottom:0; height:0; }
+  /* 睡眠中 */
+  .C .sleeping { background:linear-gradient(180deg, #120f2b 0%, #0d0f14 60%); }
+  .C .ringwrap { display:grid; place-items:center; margin:24px 0 8px; position:relative; }
+  .C .ringwrap .mid { position:absolute; text-align:center; }
+  .C .ringwrap .mid .a { font-size:12px; color:#9a92d6; letter-spacing:2px; }
+  .C .ringwrap .mid .b { font-size:40px; font-weight:700; margin:4px 0; }
+  .C .ringwrap .mid .c { font-size:12.5px; color:#7d8496; }
+  .C .kv { display:flex; margin:0 14px 12px; gap:10px; }
+  .C .kv > div { flex:1; background:#171a22; border:1px solid #20242f; border-radius:16px; padding:12px 14px; }
+  .C .kv .k { font-size:11.5px; color:#7d8496; }
+  .C .kv .v { font-size:20px; font-weight:700; margin-top:3px; }
+  .C .bigwake { margin:6px 14px 0; background:linear-gradient(135deg, #ffb547, #ff8a3d); color:#1e1206; border-radius:20px; text-align:center; padding:17px; font-size:17px; font-weight:800; }
+  .C .ghost { text-align:center; color:#7d8496; font-size:13px; margin-top:12px; }
+  .C .lock { margin:0 14px 12px; background:rgba(255,255,255,.06); border-radius:22px; padding:12px 14px; display:flex; align-items:center; gap:12px; border:1px solid #2a2f3c; }
+  .C .lock .lt { font-size:11px; color:#7d8496; }
+  /* 历史 */
+  .C .chart { margin-top:12px; }
+  .C .crow { display:grid; grid-template-columns:44px 1fr; gap:8px; align-items:center; height:24px; font-size:11.5px; color:#7d8496; }
+  .C .ctrack { position:relative; height:10px; }
+  .C .ctrack::before { content:""; position:absolute; left:0; right:0; top:4.5px; height:1px; background:#232733; }
+  .C .cbar { position:absolute; top:0; height:10px; border-radius:5px; background:linear-gradient(90deg, #6d5dfc, #9a6cff); }
+  .C .cbar.miss { background:none; border:1.5px dashed #ffb547; }
+  .C .caxis { display:grid; grid-template-columns:44px 1fr; gap:8px; font-size:10px; color:#596074; margin-top:4px; }
+  .C .caxis div:nth-child(2) { display:flex; justify-content:space-between; }
+  .C .hrow { display:flex; align-items:center; padding:10px 0; border-top:1px solid #20242f; font-size:13.5px; }
+  .C .hrow:first-of-type { border-top:0; }
+  .C .hrow .d { width:80px; flex:0 0 80px; color:#c6cbd8; }
+  .C .hrow .r { color:#7d8496; font-size:12.5px; }
+  .C .hrow .du { margin-left:auto; font-weight:700; }
+  .C .hrow.miss .du { color:#ffb547; font-weight:500; font-size:12.5px; }
+  .C .addbtn { font-size:12px; color:#9a92d6; }
+
+  .pbtn, .wakebtn, .moonbtn, .sunbtn, .save, .chip, .pill, .hist-row .dur, .hrow .du { white-space:nowrap; flex-shrink:0; }
+  .t1, .t2 { white-space:nowrap; }
+  footer { max-width:1500px; margin:10px auto 60px; padding:0 40px; color:var(--sub); font-size:13px; line-height:1.7; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4"/></symbol>
+    <symbol id="circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="sun2" viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6l.01 0M4 12l.01 0M4 18l.01 0" stroke-width="3"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M18 10h-1.3A7 7 0 1 0 9 19h9a4.5 4.5 0 0 0 0-9z"/><path d="M4 4l16 16"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <h1>Lumora Brain · iPhone 界面设计稿</h1>
+  <p>三版方案的风格和信息架构差异较大。每版都包含：主导航、快速记录、今日提醒（已完成项留在原位打勾）、睡眠打卡入口及其“睡眠中”状态、近期睡眠历史。</p>
+  <p>所有方案中的睡眠打卡都只做记录：显示入睡、起床时间和时长，不打分，不分析，也不与提醒联动。示例数据为虚构，日期为 2026 年 12 月 15 日（周二）。</p>
+  <nav class="jump">
+    <a href="#A">A · 原生「今天」中心</a>
+    <a href="#B">B · 手账时间轴</a>
+    <a href="#C">C · 深色卡片 + 中央快记</a>
+  </nav>
+  <table class="cmp">
+    <tr><th></th><th>A · 原生「今天」中心</th><th>B · 手账时间轴</th><th>C · 深色卡片 + 中央快记</th></tr>
+    <tr><td>主导航</td><td>底部 3 个标签：今天 / 目标 / 睡眠。设置放在右上角齿轮</td><td>没有标签栏。顶部用胶囊切换：今天 / 目标 / 睡眠</td><td>悬浮标签栏：今天 · 提醒 · ＋ · 睡眠 · 目标</td></tr>
+    <tr><td>快速记录</td><td>放在“今天”页顶部的内嵌输入框，沿用现有草稿和保存逻辑</td><td>底部常驻输入条，像发消息一样随手写</td><td>中央 ＋ 按钮弹出半屏输入面板，从任何页面都能一键打开</td></tr>
+    <tr><td>今日提醒</td><td>原生分组列表，带进度环</td><td>与记录、睡眠一起按时间排在同一条时间线上</td><td>卡片中的勾选列表，带进度条</td></tr>
+    <tr><td>睡眠打卡</td><td>“今天”页中的一行卡片，睡眠中时变成深色</td><td>底部的月亮按钮。睡眠中切换为全屏夜间页，滑动起床打卡</td><td>首页大卡片。睡眠中显示整页计时和大号起床按钮</td></tr>
+    <tr><td>与现有代码的差距</td><td><b>最小</b>：合并现有的记录页和提醒页，新增一个标签</td><td>较大：需要新做时间线视图和夜间页</td><td>中等：需要换成深色主题、自定义标签栏和输入面板</td></tr>
+  </table>
+</header>
+
+<!-- ======================================================= A -->
+<section class="variant A" id="A">
+  <div class="vhead"><h2>A · 原生「今天」中心</h2><span class="tag">iOS 系统风格 · 浅色 · 改动最小</span></div>
+  <p class="vdesc">把现在的“记录”和“提醒”两个标签合并为一个<b>今天</b>页。从上到下依次是快速记录、睡眠打卡、今日提醒，原有的进度环和“已完成 · 时间”保持不变。新增<b>睡眠</b>标签，用来查看历史和补录。保留<b>目标</b>标签，设置收进右上角齿轮。整体沿用 insetGrouped 列表和系统控件，SwiftUI 改动最少，也最容易保持现有行为不变。</p>
+  <div class="row">
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">21:48</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="navbar"><div><div class="date">12月15日 周二</div><h3>今天</h3></div><span class="btn"><svg class="i"><use href="#gear"/></svg></span></div>
+          <div class="grp composer">
+            <div class="ph">记下一个想法，或刚才发生的事</div>
+            <div class="bar"><span>草稿会自动保留</span><span class="pbtn dim">保存</span></div>
+          </div>
+          <div class="grp sleepcard">
+            <div class="ic" style="background:#eceaff;color:#5e5ce6"><svg class="i"><use href="#moon"/></svg></div>
+            <div><div class="t1">睡觉打卡</div><div class="t2">昨晚 7 小时 28 分</div></div>
+            <span class="go pbtn" style="background:#5e5ce6">打卡</span>
+          </div>
+          <div class="sum">
+            <svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="#e5e5ea" stroke-width="4" fill="none"/><circle cx="20" cy="20" r="16" stroke="#30b0a0" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="40.2 100.5" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#000">2/5</text></svg>
+            <div><div class="s1">今天还剩 3 项</div><div class="s2">已完成 2 项，共 5 项</div></div>
+          </div>
+          <div class="grp">
+            <div class="rem done"><span class="ck"><svg class="i"><use href="#checkc"/></svg></span><div><div class="tt">早上自我监测</div><div class="st">已完成 · 08:42</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+            <div class="rem"><span class="ck"><svg class="i"><use href="#circ"/></svg></span><div><div class="tt">吉他练习 20 分钟</div><div class="st">本周计划 · 周二</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+            <div class="rem done"><span class="ck"><svg class="i"><use href="#checkc"/></svg></span><div><div class="tt">整理报名材料</div><div class="st">已完成 · 11:05</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+            <div class="rem"><span class="ck"><svg class="i"><use href="#circ"/></svg></span><div><div class="tt">新日志工具体验第 3 天</div><div class="st">体验一周后再考虑改版</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+            <div class="rem"><span class="ck"><svg class="i"><use href="#circ"/></svg></span><div><div class="tt">给房东回电话</div><div class="st">今天 18:00</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on"><svg class="i"><use href="#home"/></svg>今天<span class="badge">3</span></div>
+          <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+          <div class="tab"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>① 今天（白天/睡前）</b>：快速记录在最上面，下面是一行睡眠卡片（显示上一晚的结果），再往下是提醒。已完成项在原位打勾，并显示完成时间。角标只计剩余项。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">07:12</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="navbar"><div><div class="date">12月16日 周三</div><h3>今天</h3></div><span class="btn"><svg class="i"><use href="#gear"/></svg></span></div>
+          <div class="grp sleepcard night" style="padding:16px 14px">
+            <div class="ic" style="background:#262c4d;color:#ffd66b"><svg class="i"><use href="#moon"/></svg></div>
+            <div><div class="t1">睡眠中</div><div class="t2"><span class="num">7 小时 26 分</span> · 23:46 开始</div></div>
+            <span class="go wakebtn">起床打卡</span>
+          </div>
+          <div class="grp composer">
+            <div class="ph">记下一个想法，或刚才发生的事</div>
+            <div class="bar"><span>草稿会自动保留</span><span class="pbtn dim">保存</span></div>
+          </div>
+          <div class="sum">
+            <svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="#e5e5ea" stroke-width="4" fill="none"/><text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#000">0/3</text></svg>
+            <div><div class="s1">今天还剩 3 项</div><div class="s2">已完成 0 项，共 3 项</div></div>
+          </div>
+          <div class="grp">
+            <div class="rem"><span class="ck"><svg class="i"><use href="#circ"/></svg></span><div><div class="tt">早上自我监测</div><div class="st">今天 08:30</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+            <div class="rem"><span class="ck"><svg class="i"><use href="#circ"/></svg></span><div><div class="tt">新日志工具体验第 4 天</div><div class="st">体验一周后再考虑改版</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+            <div class="rem"><span class="ck"><svg class="i"><use href="#circ"/></svg></span><div><div class="tt">周复盘</div><div class="st">按计划今天出现</div></div><span class="chev"><svg class="i"><use href="#chev"/></svg></span></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on"><svg class="i"><use href="#home"/></svg>今天<span class="badge">3</span></div>
+          <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+          <div class="tab"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>② 睡眠中（醒来打开 App）</b>：睡眠卡片移到最上面并变成深色，显示已睡时长，按钮是“起床打卡”。离线时副标题显示“未同步”，服务器恢复后再补发。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">21:50</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="navbar"><div><div class="date">按入睡当晚归日</div><h3>睡眠</h3></div><span class="btn"><svg class="i"><use href="#plus"/></svg></span></div>
+          <div class="seg"><div class="on">最近 7 晚</div><div>30 晚</div><div>全部</div></div>
+          <div class="grp">
+            <div class="hist-row"><span class="d">12/14 周一</span><span class="r num">23:52 → 07:20</span><span class="dur num">7 时 28 分</span></div>
+            <div class="hist-row"><span class="d">12/13 周日</span><span class="r num">00:41 → 07:55</span><span class="dur num">7 时 14 分</span></div>
+            <div class="hist-row"><span class="d">12/12 周六</span><span class="r num">23:15 → 06:50</span><span class="dur num">7 时 35 分</span></div>
+            <div class="hist-row"><span class="d">12/11 周五</span><span class="r num">01:20 → 08:30</span><span class="dur num">7 时 10 分</span></div>
+            <div class="hist-row miss"><span class="d">12/10 周四</span><span class="r num">23:58 → —</span><span class="dur">未起床打卡</span></div>
+            <div class="hist-row"><span class="d">12/09 周三</span><span class="r num">23:30 → 07:05</span><span class="dur num">7 时 35 分</span></div>
+            <div class="hist-row"><span class="d">12/08 周二</span><span class="r num">00:10 → 07:40</span><span class="dur num">7 时 30 分</span></div>
+          </div>
+          <div class="grp-title" style="margin-top:-4px">左滑可编辑或删除；右上角 ＋ 补录一晚。只显示记录，不做统计分析。</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><svg class="i"><use href="#home"/></svg>今天</div>
+          <div class="tab"><svg class="i"><use href="#target"/></svg>目标</div>
+          <div class="tab on"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>③ 睡眠历史</b>：原生列表，每行显示归属夜、入睡和起床时间、时长。跨午夜入睡（如 00:41）仍归入前一晚。忘记起床打卡的显示为橙色。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">17:30</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="navbar"><div><div class="date">12月11日 周四</div><h3>今天</h3></div><span class="btn"><svg class="i"><use href="#gear"/></svg></span></div>
+          <div class="grp sleepcard"><div class="ic" style="background:#fff1db;color:#ff9500"><svg class="i"><use href="#moon"/></svg></div><div><div class="t1">上次没有起床打卡</div><div class="t2">12/10 23:58 开始</div></div></div>
+          <div class="alert"><div class="sheet">
+            <h4>12/10 23:58 开始的睡眠没有起床时间</h4>
+            <p>可以补一个大概的起床时间；不补的话这一晚只记入睡，不计时长。</p>
+            <div class="wheel"><div><span>06</span><span class="sel">07</span><span>08</span></div><div><span>25</span><span class="sel">30</span><span>35</span></div></div>
+            <div class="opt b">保存起床时间 07:30</div>
+            <div class="opt">不补了</div>
+            <div class="opt" style="color:#8a8a8e">稍后</div>
+          </div></div>
+        </div>
+        <div class="home" style="color:#000"></div>
+      </div></div>
+      <div class="cap"><b>④ 忘记起床打卡</b>：“睡眠中”超过 16 小时后，不再显示“睡眠中”，改为弹出补录面板。服务器不会自己猜测起床时间（见 SLEEP.md §3.4）。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================================================= B -->
+<section class="variant B" id="B">
+  <div class="vhead"><h2>B · 手账时间轴</h2><span class="tag">暖纸色 · 衬线 · 单页时间线</span></div>
+  <p class="vdesc">整个 App 就是<b>一天的时间线</b>：提醒、刚写的记录和睡眠按时间排在同一条竖线上，已完成的提醒留在原来的时间点并打上绿点。底部常驻<b>输入条</b>，旁边是<b>月亮按钮</b>。按下后进入全屏夜间页，醒来时滑动完成起床打卡。没有标签栏，顶部胶囊在今天、目标、睡眠之间切换。它最贴近“只在一个入口自然记录”的定位，但需要新做时间线视图。</p>
+  <div class="row">
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status sans"><span class="num">21:48</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><div><div class="day">12月15日</div><div class="wk sans">周二 · 还剩 3 项</div></div><div class="menu"><svg class="i"><use href="#cal"/></svg><svg class="i"><use href="#gear"/></svg></div></div>
+          <div class="pills sans"><span class="on">今天</span><span>目标</span><span>睡眠</span></div>
+          <div class="tl">
+            <div class="ev sleep"><div class="tm sans">07:20</div><div class="dot"></div><div><div class="tx">起床 · 睡了 7 小时 28 分</div><div class="meta sans">昨晚 23:52 入睡</div></div></div>
+            <div class="ev done"><div class="tm sans">08:30</div><div class="dot"><svg class="i" style="stroke-width:3.5"><use href="#check"/></svg></div><div><div class="tx">早上自我监测</div><div class="meta sans">已完成 · 08:42</div></div></div>
+            <div class="ev done"><div class="tm sans">上午</div><div class="dot"><svg class="i" style="stroke-width:3.5"><use href="#check"/></svg></div><div><div class="tx">整理报名材料</div><div class="meta sans">已完成 · 11:05</div></div></div>
+            <div class="ev rec"><div class="tm sans">11:05</div><div class="dot" style="border-style:dashed"></div><div><div class="tx">“报名材料整理好了。新日志工具先体验一周，再考虑改版。”</div></div></div>
+            <div class="ev"><div class="tm sans">全天</div><div class="dot"></div><div><div class="tx">新日志工具体验第 3 天</div><div class="meta sans">体验一周后再考虑改版</div></div></div>
+            <div class="ev"><div class="tm sans">18:00</div><div class="dot"></div><div><div class="tx">给房东回电话</div><div class="meta sans" style="color:#c0573e">已过时间</div></div></div>
+            <div class="ev now"><div class="tm sans">21:48</div><div class="dot"></div><div><div class="tx" style="color:#c0573e">现在</div></div></div>
+            <div class="ev"><div class="tm sans">今晚</div><div class="dot"></div><div><div class="tx">吉他练习 20 分钟</div><div class="meta sans">本周计划 · 周二</div></div></div>
+          </div>
+          <div class="fade"></div>
+          <div class="dock sans"><div class="input">写点什么…</div><div class="moon"><svg class="i"><use href="#moon"/></svg></div></div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>① 今天时间线</b>：提醒、记录原文和起床事件按时间排列。已完成的保持原位，绿点打勾。底部输入条随手写，右侧月亮按钮就是“睡觉打卡”。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen nightscr">
+        <div class="island"></div>
+        <div class="stars"></div>
+        <div class="status sans" style="color:#e9e4d6"><span class="num">07:12</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="center">
+            <div class="lab sans">睡 眠 中</div>
+            <div class="big num">7:26</div>
+            <div class="since sans">昨晚 23:46 入睡</div>
+          </div>
+          <div class="slide"><div class="knob"><svg class="i"><use href="#sun"/></svg></div><div class="txt">滑动 · 起床打卡</div></div>
+          <div class="foot">记错了？点此修改入睡时间 · 取消这次打卡</div>
+        </div>
+        <div class="home" style="color:#e9e4d6"></div>
+      </div></div>
+      <div class="cap"><b>② 睡眠中（全屏夜间页）</b>：打卡后进入低亮度深色页，只显示已睡时长。醒来打开 App 直接停在这里，滑动起床打卡，可防止误触；滑动本身就避免了重复点击。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status sans"><span class="num">21:50</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><div><div class="day">睡眠</div><div class="wk sans">最近 7 晚 · 按入睡当晚归日</div></div><div class="menu"><svg class="i"><use href="#plus"/></svg></div></div>
+          <div class="pills sans"><span>今天</span><span>目标</span><span class="on">睡眠</span></div>
+          <div class="strip sans">
+            <div class="axis"><div></div><div><span>21</span><span>0点</span><span>3</span><span>6</span><span>9点</span></div><div></div></div>
+            <!-- 21:00→09:00 = 720 分钟 -->
+            <div class="night-row"><span class="d">12/14 一</span><div class="track"><div class="bar" style="left:23.9%;width:62.2%"></div></div><span class="dur num">7:28</span></div>
+            <div class="night-row"><span class="d">12/13 日</span><div class="track"><div class="bar" style="left:30.7%;width:60.3%"></div></div><span class="dur num">7:14</span></div>
+            <div class="night-row"><span class="d">12/12 六</span><div class="track"><div class="bar" style="left:18.8%;width:63.2%"></div></div><span class="dur num">7:35</span></div>
+            <div class="night-row"><span class="d">12/11 五</span><div class="track"><div class="bar" style="left:36.1%;width:59.7%"></div></div><span class="dur num">7:10</span></div>
+            <div class="night-row miss"><span class="d">12/10 四</span><div class="track"><div class="bar miss" style="left:24.7%;width:20%"></div></div><span class="dur">未起床</span></div>
+            <div class="night-row"><span class="d">12/09 三</span><div class="track"><div class="bar" style="left:20.8%;width:63.2%"></div></div><span class="dur num">7:35</span></div>
+            <div class="night-row"><span class="d">12/08 二</span><div class="track"><div class="bar" style="left:26.4%;width:62.5%"></div></div><span class="dur num">7:30</span></div>
+          </div>
+          <div class="detail sans">
+            <span class="edit">编辑</span>
+            <div><span class="k">归属夜</span>12/13 周日</div>
+            <div><span class="k">入睡</span>12/14 00:41（跨午夜）</div>
+            <div><span class="k">起床</span>12/14 07:55</div>
+            <div><span class="k">时长</span>7 小时 14 分 · 打卡</div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>③ 睡眠历史</b>：每晚一条横条，横轴是 21:00 到 09:00，入睡和起床的早晚一眼可见；只画图，不做评分或平均。点某一晚展开详情，可以编辑。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================================================= C -->
+<section class="variant C" id="C">
+  <div class="vhead"><h2>C · 深色卡片 + 中央快记</h2><span class="tag">深色 · 大字卡片 · 夜间友好</span></div>
+  <p class="vdesc">首页是<b>卡片仪表盘</b>：睡眠卡片在上，今日提醒卡片在下。悬浮标签栏有 5 个位置，中间的 <b>＋</b> 在任何页面都能弹出半屏快速记录。“提醒”成为单独的标签，带角标。深色主题睡前看不刺眼，“睡眠中”状态有整页计时和大号起床按钮。改动量居中，需要自定义标签栏和深色配色。</p>
+  <div class="row">
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">21:48</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><div><div class="hi">12月15日 周二</div><div class="t">晚上好</div></div><div class="avatar"><svg class="i"><use href="#gear"/></svg></div></div>
+          <div class="card">
+            <div class="lbl"><span>睡眠</span><span>昨晚</span></div>
+            <div class="sleep-cta">
+              <div><div class="big num">7:28</div><div class="sm num">23:52 → 07:20</div></div>
+              <div class="moonbtn"><svg class="i"><use href="#moon"/></svg>睡觉打卡</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="lbl"><span>今日提醒</span><span>2 / 5</span></div>
+            <div class="prog"><div class="bar"><i></i></div><span>还剩 3 项</span></div>
+            <div style="margin-top:6px">
+              <div class="ri done"><div class="cb"><svg class="i" style="stroke-width:3.5"><use href="#check"/></svg></div><div><div class="tt">早上自我监测</div><div class="mt">已完成 · 08:42</div></div></div>
+              <div class="ri"><div class="cb"></div><div><div class="tt">吉他练习 20 分钟</div><div class="mt">本周计划</div></div></div>
+              <div class="ri done"><div class="cb"><svg class="i" style="stroke-width:3.5"><use href="#check"/></svg></div><div><div class="tt">整理报名材料</div><div class="mt">已完成 · 11:05</div></div></div>
+              <div class="ri"><div class="cb"></div><div><div class="tt">新日志工具体验第 3 天</div><div class="mt">体验一周后再考虑改版</div></div></div>
+              <div class="ri"><div class="cb"></div><div><div class="tt">给房东回电话</div><div class="mt">18:00</div></div><span class="pill">已过时间</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tb on"><svg class="i"><use href="#home"/></svg>今天</div>
+          <div class="tb"><svg class="i"><use href="#bell"/></svg>提醒<span class="bdg">3</span></div>
+          <div class="plus"><svg class="i" style="stroke-width:2.6"><use href="#plus"/></svg></div>
+          <div class="tb"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+          <div class="tb"><svg class="i"><use href="#target"/></svg>目标</div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>① 今天</b>：睡眠卡片显示上一晚的时长，右侧是“睡觉打卡”按钮。提醒卡片里已完成项留在原位，绿色勾。中央 ＋ 是快速记录。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">21:49</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><div><div class="hi">12月15日 周二</div><div class="t">晚上好</div></div><div class="avatar"><svg class="i"><use href="#gear"/></svg></div></div>
+          <div class="card"><div class="lbl"><span>睡眠</span><span>昨晚</span></div><div class="sleep-cta"><div><div class="big num">7:28</div><div class="sm">23:52 → 07:20</div></div><div class="moonbtn"><svg class="i"><use href="#moon"/></svg>睡觉打卡</div></div></div>
+          <div class="dim"></div>
+          <div class="qsheet">
+            <div class="grab"></div>
+            <div class="ta">吉他今天只练了 10 分钟，手指有点疼，明天继续<span class="caret"></span></div>
+            <div class="qrow"><span class="chip">草稿已保留</span><span>未同步也不会丢</span><span class="save">保存</span></div>
+          </div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>② 快速记录面板</b>：从任何标签点 ＋ 都会弹出半屏面板。保存、重试和草稿保留沿用现有 CaptureComposer 的状态（已保存 / 未同步 / 重试）。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen sleeping">
+        <div class="island"></div>
+        <div class="status"><span class="num">07:12</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><div><div class="hi">12月16日 周三</div><div class="t">早上好</div></div><div class="avatar"><svg class="i"><use href="#gear"/></svg></div></div>
+          <div class="ringwrap">
+            <svg width="210" height="210" viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" stroke="#1f2233" stroke-width="12" fill="none"/><circle cx="105" cy="105" r="92" stroke="url(#g)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="535 578" transform="rotate(-90 105 105)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5dfc"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs></svg>
+            <div class="mid"><div class="a">睡眠中</div><div class="b num">7:26</div><div class="c">23:46 开始</div></div>
+          </div>
+          <div class="kv"><div><div class="k">入睡打卡</div><div class="v num">23:46</div></div><div><div class="k">现在</div><div class="v num">07:12</div></div></div>
+          <div class="bigwake"><svg class="i"><use href="#sun"/></svg> 起床打卡</div>
+          <div class="ghost">修改入睡时间 · 取消这次打卡</div>
+        </div>
+        <div class="tabbar">
+          <div class="tb on"><svg class="i"><use href="#home"/></svg>今天</div>
+          <div class="tb"><svg class="i"><use href="#bell"/></svg>提醒<span class="bdg">3</span></div>
+          <div class="plus"><svg class="i" style="stroke-width:2.6"><use href="#plus"/></svg></div>
+          <div class="tb"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+          <div class="tb"><svg class="i"><use href="#target"/></svg>目标</div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>③ 睡眠中</b>：打卡后“今天”页整页切换为睡眠状态，计时环以 8 小时为一圈，只用来显示进度，不是目标。醒来打开 App 时，大号“起床打卡”按钮最容易点到；按下后立即变灰，避免连点。</div>
+    </div>
+
+    <div class="shot">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span class="num">21:50</span><span><span class="bat"></span></span></div>
+        <div class="body">
+          <div class="hd"><div><div class="hi">按入睡当晚归日</div><div class="t">睡眠</div></div><div class="avatar"><svg class="i"><use href="#plus"/></svg></div></div>
+          <div class="card">
+            <div class="lbl"><span>最近 7 晚 · 入睡到起床</span><span class="addbtn">补录</span></div>
+            <div class="chart">
+              <div class="crow"><span>12/14</span><div class="ctrack"><div class="cbar" style="left:23.9%;width:62.2%"></div></div></div>
+              <div class="crow"><span>12/13</span><div class="ctrack"><div class="cbar" style="left:30.7%;width:60.3%"></div></div></div>
+              <div class="crow"><span>12/12</span><div class="ctrack"><div class="cbar" style="left:18.8%;width:63.2%"></div></div></div>
+              <div class="crow"><span>12/11</span><div class="ctrack"><div class="cbar" style="left:36.1%;width:59.7%"></div></div></div>
+              <div class="crow"><span>12/10</span><div class="ctrack"><div class="cbar miss" style="left:24.7%;width:18%"></div></div></div>
+              <div class="crow"><span>12/09</span><div class="ctrack"><div class="cbar" style="left:20.8%;width:63.2%"></div></div></div>
+              <div class="crow"><span>12/08</span><div class="ctrack"><div class="cbar" style="left:26.4%;width:62.5%"></div></div></div>
+              <div class="caxis"><div></div><div><span>21:00</span><span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span></div></div>
+            </div>
+          </div>
+          <div class="card" style="padding-top:6px;padding-bottom:6px">
+            <div class="hrow"><span class="d">12/14 周一</span><span class="r num">23:52 → 07:20</span><span class="du num">7:28</span></div>
+            <div class="hrow"><span class="d">12/13 周日</span><span class="r num">00:41 → 07:55</span><span class="du num">7:14</span></div>
+            <div class="hrow"><span class="d">12/12 周六</span><span class="r num">23:15 → 06:50</span><span class="du num">7:35</span></div>
+            <div class="hrow miss"><span class="d">12/10 周四</span><span class="r num">23:58 → —</span><span class="du">补起床时间</span></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tb"><svg class="i"><use href="#home"/></svg>今天</div>
+          <div class="tb"><svg class="i"><use href="#bell"/></svg>提醒<span class="bdg">3</span></div>
+          <div class="plus"><svg class="i" style="stroke-width:2.6"><use href="#plus"/></svg></div>
+          <div class="tb on"><svg class="i"><use href="#moon"/></svg>睡眠</div>
+          <div class="tb"><svg class="i"><use href="#target"/></svg>目标</div>
+        </div>
+        <div class="home"></div>
+      </div></div>
+      <div class="cap"><b>④ 睡眠历史</b>：上半部分是时间窗口条（横轴 21:00 到 09:00），下半部分是逐晚列表。缺起床时间的一晚用虚线框表示，点击即可补录。</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p><b>三版通用的行为</b>（对应 docs/SLEEP.md）：打卡时客户端生成 UUID 作为 Idempotency-Key，并带上点击时刻。离线时先显示“未同步”，联网后补发。连点 10 分钟内只算一次。“睡眠中”超过 16 小时改为提示补录。归属夜以入睡时刻减 12 小时后的上海日期计。设置页仍是现有的 SettingsView（服务器、令牌、数据说明）。</p>
+  <p>本页是静态示意，不代表最终像素。确认方向后再改 Swift 代码。</p>
+</footer>
+</body>
+</html>

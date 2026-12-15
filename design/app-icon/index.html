@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Brain · App 图标方案</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9ebef; color:#1d1f24; font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+  .wrap { max-width:1400px; margin:0 auto; padding:32px 40px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p.lead { color:#6b7079; font-size:14px; line-height:1.65; max-width:1050px; margin:4px 0; }
+  p.lead b { color:#1d1f24; }
+  .concept { background:#fff; border-radius:20px; padding:24px 26px; margin-top:24px; }
+  .concept h2 { margin:0; font-size:20px; }
+  .concept .idea { color:#6b7079; font-size:14px; margin:6px 0 18px; line-height:1.6; }
+  .line { display:flex; gap:36px; align-items:flex-end; flex-wrap:wrap; }
+  .tile { text-align:center; font-size:12px; color:#6b7079; }
+  .ic { display:block; border-radius:22.37%; overflow:hidden; box-shadow:0 6px 18px rgba(20,24,35,.18); margin:0 auto 8px; }
+  .ic svg { display:block; width:100%; height:100%; }
+  .sizes { display:flex; gap:14px; align-items:flex-end; }
+  .home { width:250px; height:250px; border-radius:28px; padding:22px 18px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px 12px; align-content:start; }
+  .home.l { background:linear-gradient(160deg,#b9c6e6,#e7d6ea); }
+  .home.d { background:linear-gradient(160deg,#1b2036,#2c1f33); }
+  .home.t { background:linear-gradient(160deg,#20222a,#111216); }
+  .home .app { text-align:center; font-size:9px; }
+  .home.l .app { color:#1d1f24; }
+  .home.d .app, .home.t .app { color:#e9eaf0; }
+  .home .ph { width:44px; height:44px; border-radius:10px; margin:0 auto 4px; }
+  .home.l .ph { background:rgba(255,255,255,.65); }
+  .home.d .ph, .home.t .ph { background:rgba(255,255,255,.12); }
+  .home .ic { width:44px; height:44px; margin:0 auto 4px; box-shadow:none; border-radius:10px; }
+  .pick { margin-left:auto; align-self:center; font-size:13px; color:#5856d6; background:#efeeff; padding:8px 14px; border-radius:999px; }
+  table { border-collapse:collapse; font-size:13px; background:#fff; border-radius:12px; overflow:hidden; margin-top:20px; }
+  th, td { padding:8px 14px; border-bottom:1px solid #eceef1; text-align:left; vertical-align:top; }
+  th { background:#f6f7f9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Lumora Brain · App 图标方案</h1>
+  <p class="lead" style="color:#5856d6"><b style="color:#5856d6">已选定：B · L 之光</b>（2026-12-15）。1024×1024 PNG 在 <code>design/app-icon/png/</code>，接入 Swift 工程时放进 Assets.xcassets/AppIcon。</p>
+  <p class="lead">三个方向，都取自 App 已有的视觉语言：<b>靛紫</b>（主色）和<b>琥珀色</b>（起床、高亮）。每个方向都给出 iOS 18 要求的三种外观：<b>默认</b>、<b>深色</b>、<b>着色</b>（系统按壁纸染色，所以用灰度）。下面依次是大图、主屏幕效果和小尺寸（设置、通知、Spotlight），用来检查缩小后是否还认得出。</p>
+  <p class="lead">矢量源文件在 <code>design/app-icon/svg/</code>，确认方向后再导出 1024×1024 PNG 放进 Assets.xcassets/AppIcon。图标中不放文字。</p>
+  <div id="list"></div>
+  <table>
+    <tr><th></th><th>A · 微光</th><th>B · L 之光</th><th>C · 思绪星座</th></tr>
+    <tr><td>含义</td><td>“Lumora”取意于光；外弧呼应睡眠计时环</td><td>品牌首字母，末端的光点是刚写下的一个念头</td><td>记录之间的关联，亮起的节点代表被带回今天的那句话</td></tr>
+    <tr><td>小尺寸辨识度</td><td>高：轮廓简单</td><td>高：字母和光点都很清楚</td><td>中：节点和连线缩小后容易糊</td></tr>
+    <tr><td>和主题的契合</td><td>记录 + 睡眠都能代表</td><td>偏“记录”</td><td>偏“AI 关联”</td></tr>
+  </table>
+</div>
+
+<!-- 图标源码与 icons.js 相同，内嵌以便直接双击打开 -->
+<script>
+// Lumora Brain app icon concepts. Each function returns a 1024×1024 SVG string.
+// mode: "light" (default icon), "dark" (iOS dark appearance), "tinted" (iOS tinted, grayscale).
+// iOS applies the rounded-corner mask itself, so the artwork fills the full square.
+
+const ICONS = {
+  // A · 微光：一团暖色的光，外面是一段由紫渐变到琥珀色的弧，呼应睡眠计时环。
+  lumen(mode = "light") {
+    const bg = mode === "light"
+      ? `<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b47d6"/><stop offset="1" stop-color="#8e6cff"/></linearGradient>`
+      : `<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14122b"/><stop offset="1" stop-color="#0b0c12"/></linearGradient>`;
+    const arc = mode === "tinted"
+      ? `<linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>`
+      : `<linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${mode === "light" ? "#c9c2ff" : "#7d6cff"}"/><stop offset="1" stop-color="#ffc061"/></linearGradient>`;
+    const core = mode === "tinted"
+      ? `<radialGradient id="core"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d9d9d9"/><stop offset="1" stop-color="#d9d9d9" stop-opacity="0"/></radialGradient>`
+      : `<radialGradient id="core"><stop offset="0" stop-color="#fffaf0"/><stop offset=".38" stop-color="#ffd27a"/><stop offset=".62" stop-color="#ffb547" stop-opacity=".55"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>`;
+    const bgRect = mode === "tinted" ? `<rect width="1024" height="1024" fill="#000"/>` : `<rect width="1024" height="1024" fill="url(#bg)"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>${bg}${arc}${core}</defs>${bgRect}
+      <circle cx="512" cy="512" r="300" fill="none" stroke="${mode === "light" ? "#ffffff" : "#ffffff"}" stroke-opacity="${mode === "light" ? ".14" : ".08"}" stroke-width="44"/>
+      <path d="M512 212 A300 300 0 1 1 229 612" fill="none" stroke="url(#arc)" stroke-width="44" stroke-linecap="round"/>
+      <circle cx="512" cy="512" r="230" fill="url(#core)"/>
+      <circle cx="512" cy="512" r="78" fill="${mode === "tinted" ? "#ffffff" : "#fffdf6"}"/>
+    </svg>`;
+  },
+
+  // B · L 之光：一笔圆润的字母 L，末端是一个琥珀色的光点，像刚写下的一个念头。
+  letter(mode = "light") {
+    const bgFill = mode === "light" ? "#f7f5ff" : mode === "dark" ? "#0d0f14" : "#000";
+    const stroke = mode === "tinted"
+      ? `<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#ffffff"/></linearGradient>`
+      : `<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mode === "light" ? "#5856d6" : "#7d6cff"}"/><stop offset="1" stop-color="${mode === "light" ? "#8e6cff" : "#a68bff"}"/></linearGradient>`;
+    const dot = mode === "tinted" ? "#ffffff" : "#ffb547";
+    const glow = mode === "tinted" ? "#ffffff" : "#ffb547";
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>${stroke}
+      <radialGradient id="gl"><stop offset="0" stop-color="${glow}" stop-opacity=".55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1024" height="1024" fill="${bgFill}"/>
+      <g transform="translate(-42 0)">
+      <circle cx="736" cy="742" r="150" fill="url(#gl)"/>
+      <path d="M372 250 V650 Q372 742 464 742 H600" fill="none" stroke="url(#st)" stroke-width="128" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="736" cy="742" r="64" fill="${dot}"/>
+      </g>
+    </svg>`;
+  },
+
+  // C · 思绪星座：几条记录连成一张小网，其中一个节点亮着琥珀色——把过去的话带回今天。
+  nodes(mode = "light") {
+    const bg = mode === "light"
+      ? `<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23275a"/><stop offset="1" stop-color="#121530"/></linearGradient>`
+      : `<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1122"/><stop offset="1" stop-color="#07080d"/></linearGradient>`;
+    const bgRect = mode === "tinted" ? `<rect width="1024" height="1024" fill="#000"/>` : `<rect width="1024" height="1024" fill="url(#bg)"/>`;
+    const line = mode === "tinted" ? "#9a9a9a" : "#8e86e8";
+    const node = mode === "tinted" ? "#cfcfcf" : "#c9c2ff";
+    const hot = mode === "tinted" ? "#ffffff" : "#ffb547";
+    const pts = [[300, 330], [520, 250], [700, 420], [360, 610], [610, 690]];
+    const edges = [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4], [1, 3]];
+    const ls = edges.map(([a, b]) => `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke="${line}" stroke-opacity=".55" stroke-width="16" stroke-linecap="round"/>`).join("");
+    const ns = pts.map(([x, y], i) => i === 4 ? "" : `<circle cx="${x}" cy="${y}" r="${i === 1 ? 50 : 40}" fill="${node}"/>`).join("");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>${bg}
+      <radialGradient id="hg"><stop offset="0" stop-color="${hot}" stop-opacity=".6"/><stop offset="1" stop-color="${hot}" stop-opacity="0"/></radialGradient></defs>${bgRect}
+      ${ls}${ns}
+      <circle cx="610" cy="690" r="170" fill="url(#hg)"/>
+      <circle cx="610" cy="690" r="70" fill="${hot}"/>
+    </svg>`;
+  },
+};
+
+if (typeof module !== "undefined") module.exports = ICONS;
+
+</script>
+<script>
+  const concepts = [
+    { key:"lumen", name:"A · 微光", idea:"一团暖光，外面是一段由淡紫过渡到琥珀色的弧，像一盏留着的灯，也和睡眠页的计时环同源。最简洁，缩小后最清楚。" },
+    { key:"letter", name:"B · L 之光（已选定）", idea:"一笔圆润的字母 L，末端落下一个琥珀色光点，像刚写完的一句话。浅底配色和定稿界面的浅色模式一致。" },
+    { key:"nodes", name:"C · 思绪星座", idea:"几条记录连成一张小网，其中一个节点亮起琥珀色——把过去说过的话带回今天，对应未来的 AI 主动功能。" },
+  ];
+  const modes = [["light","默认"],["dark","深色"],["tinted","着色"]];
+  const icon = (k, m, px) => `<span class="ic" style="width:${px}px;height:${px}px">${ICONS[k](m)}</span>`;
+  const home = (k, m) => {
+    const cls = { light:"l", dark:"d", tinted:"t" }[m];
+    const names = ["日历","照片","相机","天气","备忘录","地图","Lumora","时钟","音乐","健康","钱包","设置"];
+    return `<div class="home ${cls}">${names.map(n => n === "Lumora"
+      ? `<div class="app">${icon(k, m, 44)}Lumora</div>`
+      : `<div class="app"><div class="ph"></div>${n}</div>`).join("")}</div>`;
+  };
+  // Inline SVG ids collide across icons; give each instance a unique suffix.
+  let seq = 0;
+  const uniq = html => html.replace(/<svg[\s\S]*?<\/svg>/g, s => { const n = "_" + (seq++); return s.replace(/id="([^"]+)"/g, `id="$1${n}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${n})`); });
+  document.getElementById("list").innerHTML = uniq(concepts.map(c => `
+    <section class="concept">
+      <h2>${c.name}</h2>
+      <div class="idea">${c.idea}</div>
+      <div class="line">
+        ${modes.map(([m, label]) => `<div class="tile">${icon(c.key, m, 168)}${label}</div>`).join("")}
+        <div class="tile"><div class="sizes">${[60, 40, 29].map(px => icon(c.key, "light", px)).join("")}</div>60 / 40 / 29 pt</div>
+      </div>
+      <div class="line" style="margin-top:22px">
+        ${modes.map(([m, label]) => `<div class="tile">${home(c.key, m)}主屏幕 · ${label}</div>`).join("")}
+      </div>
+    </section>`).join(""));
+</script>
+</body>
+</html>

@@ -167,7 +167,7 @@ struct APIClient {
 
     // MARK: - Transport
 
-    private func request(
+    func request(
         path: String,
         method: String = "GET",
         query: [URLQueryItem] = [],
@@ -194,12 +194,12 @@ struct APIClient {
         return request
     }
 
-    private func get<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
+    func get<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
         let data = try await send(request(path: path, query: query))
         return try decode(data)
     }
 
-    private func post<T: Decodable, B: Encodable>(
+    func post<T: Decodable, B: Encodable>(
         _ path: String, body: B, idempotencyKey: String? = nil
     ) async throws -> T {
         var request = try request(path: path, method: "POST", idempotencyKey: idempotencyKey)
@@ -215,7 +215,7 @@ struct APIClient {
         return try decode(data)
     }
 
-    private func send(_ request: URLRequest) async throws -> Data {
+    func send(_ request: URLRequest) async throws -> Data {
         do {
             let (data, response) = try await session.data(for: request)
             #if DEBUG
@@ -241,7 +241,7 @@ struct APIClient {
         }
     }
 
-    private func decode<T: Decodable>(_ data: Data) throws -> T {
+    func decode<T: Decodable>(_ data: Data) throws -> T {
         do {
             return try JSONDecoder.lumora.decode(T.self, from: data)
         } catch {

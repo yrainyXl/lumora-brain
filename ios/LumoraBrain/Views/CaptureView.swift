@@ -1,40 +1,10 @@
 import SwiftUI
 
-struct CaptureView: View {
-    @EnvironmentObject private var model: AppModel
-    @State private var showSettings = false
-
-    var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    CaptureComposer()
-                }
-
-            }
-            .listStyle(.insetGrouped)
-            .navigationTitle("记录")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                    }
-                    .accessibilityLabel("设置")
-                }
-            }
-            .sheet(isPresented: $showSettings) {
-                SettingsView()
-            }
-        }
-    }
-}
-
 struct CaptureComposer: View {
     @EnvironmentObject private var model: AppModel
     @FocusState private var focused: Bool
     var autoFocus = false
+    var minHeight: CGFloat = 172
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -43,7 +13,7 @@ struct CaptureComposer: View {
                     get: { model.captureText },
                     set: { model.updateDraft($0) }
                 ))
-                .frame(minHeight: 172, maxHeight: 300)
+                .frame(minHeight: minHeight, maxHeight: 300)
                 .scrollContentBackground(.hidden)
                 .disabled(model.captureState == .sending)
                 .focused($focused)
