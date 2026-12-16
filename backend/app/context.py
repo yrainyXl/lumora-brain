@@ -17,6 +17,7 @@ from .services.goals import GoalService
 from .services.records import RecordService
 from .services.reminders import ReminderService
 from .services.reviews import ReviewService
+from .services.sleep import SleepService
 
 if TYPE_CHECKING:  # pragma: no cover
     from .proactive.provider import LLMProvider
@@ -40,6 +41,7 @@ class AppContext:
         self.goals = GoalService(self)
         self.reminders = ReminderService(self)
         self.reviews = ReviewService(self)
+        self.sleep = SleepService(self)
         self.backup = BackupService(self)
         self.push = PushService(self)
         self.engine = AIEngine(self, provider=provider)

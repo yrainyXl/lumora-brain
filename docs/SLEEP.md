@@ -1,6 +1,8 @@
-# SLEEP — 睡眠打卡后端方案（草案）
+# SLEEP — 睡眠打卡后端方案
 
-日期：2026-12-15 · 状态：设计稿，待确认后实现 · 对应 schema v7 → v8
+日期：2026-12-15 · 状态：已实现（`backend/app/services/sleep.py`，测试 `backend/tests/test_sleep.py`） · schema v7 → v8
+
+实现补充：错误响应为 `{"error": <code>, "detail": ..., "current"?: SleepSession}`，code 取 §3 中的名字，另有 `future_time`、`too_old`、`revision_conflict`、`idempotency_key_reused`（同一个 key 用在了另一种操作上）、`not_found`。`at` 早于服务器时间 2 分钟以上时来源记为 `offline`。另加 `GET /sleep/sessions/{id}`。
 
 ## 0. 范围
 

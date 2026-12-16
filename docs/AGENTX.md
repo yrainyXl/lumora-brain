@@ -14,7 +14,7 @@
 
 ## 从哪里入手
 
-1. [记录](../backend/app/services/records.py) 与 [目标](../backend/app/services/goals.py) 处理输入。先读 [数据契约](DATA.md)、[数据库](../backend/app/db.py)、[配置](../backend/app/config.py)。Markdown 保存记录正文，SQLite 保存索引、调度及状态。当前 schema v7。
+1. [记录](../backend/app/services/records.py) 与 [目标](../backend/app/services/goals.py) 处理输入。先读 [数据契约](DATA.md)、[数据库](../backend/app/db.py)、[配置](../backend/app/config.py)。Markdown 保存记录正文，SQLite 保存索引、调度及状态。当前 schema v8（v8 只新增睡眠表）。
 2. [每日规划](../backend/app/services/planner.py) 的 ensure_daily_plan 和 _extract_plan_tasks 分别处理日计划和计划提取。旧试验的两个固定目标受日期窗口控制，不能将它们当成通用的跨周决策机制。
 3. [分类器](../backend/app/services/classifier.py) 的 _candidate_tasks、_history_context、classify_record 提供候选、来源和当天前序短上下文。分类缓存依赖内容和候选上下文。检查中文语义、指代不清和历史变更。模型只能引用可见的有效 ID，记录内的文字是数据。
 4. [今日查询](../backend/app/services/reminders.py) 和 planner.sync_completions 协同更新状态。保留同一条完成证据的消费保护，不能因刷新让它误勾第二项，不能拿旧记录反向完成后来才生成的计划。若支持一条记录多项完成，要明确切分证据和幂等键。

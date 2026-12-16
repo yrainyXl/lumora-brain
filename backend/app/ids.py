@@ -13,6 +13,7 @@ _PREFIX = {
     "run": "run",
     "suggestion": "sug",
     "device": "dev",
+    "sleep": "slp",
 }
 
 

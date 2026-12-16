@@ -10,6 +10,7 @@
 | 目标文档 | **Markdown**（`goals/`，标题 / 背景 / 下一步 / 状态） | 索引、进展历史、关联、调度字段 |
 | 复盘正文 | **Markdown**（`reviews/`） | 索引、状态、统计、AI 草稿 |
 | 提醒 / 调度 / 设备 / AI 运行状态 | — | **SQLite 权威** |
+| 睡眠打卡（`sleep_sessions`，v8） | — | **SQLite 权威**，不写 Markdown，不进 AI（见 [SLEEP.md](SLEEP.md)） |
 
 写路径永远先写 Markdown（临时文件 + `fsync` + `os.replace` 原子替换），
 再更新 SQLite 索引；数据库不会用自身内容覆盖外部编辑。
