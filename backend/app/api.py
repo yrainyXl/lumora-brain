@@ -22,6 +22,10 @@ from .schemas import (
     ReminderCreate,
     ReviewConfirm,
     ReviewCreate,
+    SleepCreate,
+    SleepEnd,
+    SleepStart,
+    SleepUpdate,
     SuggestionFeedback,
 )
 from .services.base import NotFound
@@ -63,6 +67,7 @@ async def meta(request: Request, _auth=Depends(require_read)) -> dict[str, Any]:
         },
         "apns_enabled": s.apns_enabled,
         "mcp": {"read_write": "/mcp", "read_only": "/mcp-read"},
+        "features": {"sleep": True},
         "scheduler": {"enabled": s.scheduler_enabled, "scan_interval_seconds": s.scan_interval_seconds},
     }
 
@@ -70,6 +75,103 @@ async def meta(request: Request, _auth=Depends(require_read)) -> dict[str, Any]:
 @router.get("/auth/whoami")
 async def whoami(request: Request, auth: AuthInfo = Depends(require_read)) -> dict[str, Any]:
     return {"label": auth.label, "scopes": sorted(auth.scopes)}
+
+
+# --------------------------------------------------------------------------
+# sleep (docs/SLEEP.md) – structured time data, no Markdown, no AI
+# --------------------------------------------------------------------------
+@router.post("/sleep/start", status_code=status.HTTP_201_CREATED)
+async def sleep_start(
+    request: Request,
+    response: Response,
+    payload: SleepStart | None = Body(default=None),
+    idempotency_key: IdempotencyKey = None,
+    _auth=Depends(require_write),
+) -> dict[str, Any]:
+    payload = payload or SleepStart()
+    out, code = ctx_of(request).sleep.start(
+        at=payload.at,
+        close_previous=payload.close_previous,
+        request_id=idempotency_key,
+        actor=actor_of(request),
+    )
+    response.status_code = code
+    return out
+
+
+@router.post("/sleep/end")
+async def sleep_end(
+    request: Request,
+    payload: SleepEnd | None = Body(default=None),
+    idempotency_key: IdempotencyKey = None,
+    _auth=Depends(require_write),
+) -> dict[str, Any]:
+    payload = payload or SleepEnd()
+    return ctx_of(request).sleep.end(
+        at=payload.at,
+        session_id=payload.session_id,
+        request_id=idempotency_key,
+        actor=actor_of(request),
+    )
+
+
+@router.get("/sleep/current")
+async def sleep_current(request: Request, _auth=Depends(require_read)) -> dict[str, Any]:
+    return ctx_of(request).sleep.current()
+
+
+@router.get("/sleep/sessions")
+async def sleep_sessions(
+    request: Request,
+    date_from: str | None = Query(None, alias="from", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+    date_to: str | None = Query(None, alias="to", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+    limit: int = Query(30, ge=1, le=400),
+    _auth=Depends(require_read),
+) -> list[dict[str, Any]]:
+    return ctx_of(request).sleep.list(date_from=date_from, date_to=date_to, limit=limit)
+
+
+@router.post("/sleep/sessions", status_code=status.HTTP_201_CREATED)
+async def sleep_create(
+    request: Request,
+    response: Response,
+    payload: SleepCreate,
+    idempotency_key: IdempotencyKey = None,
+    _auth=Depends(require_write),
+) -> dict[str, Any]:
+    out, code = ctx_of(request).sleep.create_manual(
+        sleep_at=payload.sleep_at,
+        wake_at=payload.wake_at,
+        request_id=idempotency_key,
+        actor=actor_of(request),
+    )
+    response.status_code = code
+    return out
+
+
+@router.get("/sleep/sessions/{session_id}")
+async def sleep_get(request: Request, session_id: str, _auth=Depends(require_read)) -> dict[str, Any]:
+    return ctx_of(request).sleep.get(session_id)
+
+
+@router.patch("/sleep/sessions/{session_id}")
+async def sleep_update(
+    request: Request, session_id: str, payload: SleepUpdate, _auth=Depends(require_write)
+) -> dict[str, Any]:
+    return ctx_of(request).sleep.update(
+        session_id,
+        revision=payload.revision,
+        sleep_at=payload.sleep_at,
+        wake_at=payload.wake_at,
+        status=payload.status,
+        actor=actor_of(request),
+    )
+
+
+@router.delete("/sleep/sessions/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def sleep_delete(request: Request, session_id: str, _auth=Depends(require_write)) -> Response:
+    ctx_of(request).sleep.delete(session_id, actor_of(request))
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 # --------------------------------------------------------------------------

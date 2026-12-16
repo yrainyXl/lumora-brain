@@ -1,0 +1,10 @@
+id: B15
+title: 夜间停机错过 06:00，开机后补算当天清单
+tags: [missed_run]
+steps:
+  - {at: "2027-05-16 21:00", op: record, key: r1, text: "明天早上9点前把签证材料扫描发给中介"}
+  - {at: "2027-05-16 23:00", op: downtime, until: "2027-05-17 08:40"}
+  - {at: "2027-05-17 08:45", op: check, key: c1}
+expect:
+  c1:
+    present: [{match: 签证, sources: [r1]}]

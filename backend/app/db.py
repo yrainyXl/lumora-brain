@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -303,6 +303,32 @@ CREATE TABLE IF NOT EXISTS settings (
     value TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
+
+-- v8: sleep check-ins (docs/SLEEP.md).  SQLite is authoritative; no Markdown, no AI.
+CREATE TABLE IF NOT EXISTS sleep_sessions (
+    id               TEXT PRIMARY KEY,
+    sleep_at         TEXT NOT NULL,
+    wake_at          TEXT,
+    night_date       TEXT NOT NULL,
+    duration_min     INTEGER,
+    status           TEXT NOT NULL DEFAULT 'sleeping'
+                     CHECK (status IN ('sleeping', 'completed', 'incomplete')),
+    sleep_source     TEXT NOT NULL DEFAULT 'tap',
+    wake_source      TEXT,
+    sleep_request_id TEXT,
+    wake_request_id  TEXT,
+    revision         INTEGER NOT NULL DEFAULT 1,
+    created_at       TEXT NOT NULL,
+    updated_at       TEXT NOT NULL,
+    deleted_at       TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_sleep_open
+    ON sleep_sessions(status) WHERE status = 'sleeping' AND deleted_at IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS ux_sleep_req
+    ON sleep_sessions(sleep_request_id) WHERE sleep_request_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS ux_wake_req
+    ON sleep_sessions(wake_request_id) WHERE wake_request_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS ix_sleep_night ON sleep_sessions(night_date DESC);
 """
 
 

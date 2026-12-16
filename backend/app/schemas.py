@@ -233,3 +233,32 @@ class ReviewCreate(BaseModel):
 
 class ReviewConfirm(BaseModel):
     content_md: str = Field(min_length=1, max_length=60000)
+
+
+# --------------------------------------------------------------------------
+# sleep (docs/SLEEP.md §4)
+# --------------------------------------------------------------------------
+class SleepStart(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    at: datetime | None = None
+    close_previous: Literal["incomplete"] | None = None
+
+
+class SleepEnd(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    at: datetime | None = None
+    session_id: str | None = Field(default=None, max_length=64)
+
+
+class SleepCreate(BaseModel):
+    sleep_at: datetime
+    wake_at: datetime
+
+
+class SleepUpdate(BaseModel):
+    sleep_at: datetime | None = None
+    wake_at: datetime | None = None
+    status: Literal["completed", "incomplete"] | None = None
+    revision: int = Field(ge=1)

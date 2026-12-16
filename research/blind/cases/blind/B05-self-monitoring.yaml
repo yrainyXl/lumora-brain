@@ -1,0 +1,18 @@
+id: B05
+title: 自我监测不等于完成被拖延的工作
+tags: [self_monitoring, completion]
+steps:
+  - {at: "2027-07-05 21:00", op: record, key: r1, text: "明天上午写完项目周报"}
+  - {at: "2027-07-06 07:00", op: check, key: c0}
+  - {at: "2027-07-06 11:00", op: record, key: r2, text: "今天因为怕被评价而没有开始写周报"}
+  - {at: "2027-07-06 11:30", op: check, key: c1}
+  - {at: "2027-07-06 20:00", op: record, key: r3, text: "周报写完发出去了"}
+  - {at: "2027-07-06 20:30", op: check, key: c2}
+expect:
+  c0:
+    present: [{match: 周报, sources: [r1]}]
+  c1:
+    why: 记录了没有开始的原因，周报仍未完成
+    present: [{match: 周报, status: pending}]
+  c2:
+    present: [{match: 周报, status: done, sources: [r3]}]

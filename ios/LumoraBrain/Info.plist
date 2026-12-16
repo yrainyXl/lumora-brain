@@ -34,6 +34,10 @@
 		<true/>
 	</dict>
 
+	<key>NSMicrophoneUsageDescription</key>
+	<string>按住中间的语音键说话，转写成文字后保存为一条记录。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>把你按住语音键时说的话转写成文字，尽量在本机完成。</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

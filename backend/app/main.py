@@ -20,6 +20,7 @@ from .proactive.engine import AIDisabled, BudgetExceeded
 from .proactive.provider import ProviderError
 from .scheduler import Scheduler
 from .services.base import Conflict, NotFound, ValidationError
+from .services.sleep import SleepError
 from .timeutil import iso, now_utc
 
 APP_VERSION = "0.1.0"
@@ -175,6 +176,13 @@ def create_app(settings: Settings | None = None, provider=None) -> FastAPI:
         return JSONResponse(
             {"error": "ai_provider_error", "detail": exc.code}, status_code=502
         )
+
+    @app.exception_handler(SleepError)
+    async def sleep_error(_request: Request, exc: SleepError):
+        body: dict = {"error": exc.code, "detail": exc.detail}
+        if exc.current is not None:
+            body["current"] = exc.current
+        return JSONResponse(body, status_code=exc.status_code)
 
     @app.exception_handler(KeyError)
     async def missing(_request: Request, exc: KeyError):

@@ -10,6 +10,10 @@
 | [第二轮](round2) | events.json 原文；cases.py 负责生成时间切片；testmem.py、testhi.py、raw.py；track.py 和 idtest.py 为 SQLite 离线原型。 |
 | [第三轮](round3) | trial.py 写入、隔离检索、整合、反思；rank.py 重排；judge.py 组合问答；state*.json 是截面；mergedRanswers.json 和 mergedRhits.json 是完整组合；before.py 无整合对照；extra.py 和 judgeExtra.py 补测。 |
 
+## 第四轮盲测回放
+
+[blind](blind) 是固定时钟、通过真实 API 回放的新盲测集和框架，与上面三轮的历史回归分开。`python research/blind/run.py` 无需模型即可运行，详见其 README。
+
 ## 重新调用模型
 
 线上环境无关。请在自己的临时目录复制实验文件，用独立 Python 环境、全新 bank、独立凭证和调用预算。实验脚本按所在目录运行，可能覆盖同名结果。不要复用历史 judgecache.json、rankcache.json、已有数据库和旧答案；不要提交新生成的个人数据。部分原始脚本导入时即运行。先走离线流程。

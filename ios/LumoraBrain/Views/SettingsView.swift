@@ -9,6 +9,8 @@ struct SettingsView: View {
     @State private var message: String?
     @State private var busy = false
     @State private var showLogoutConfirm = false
+    @AppStorage("lumora.sleep.openWhileSleeping") private var openSleepWhileSleeping = true
+    var inTab = false
 
     var body: some View {
         NavigationStack {
@@ -44,6 +46,14 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Toggle("睡眠中直达打卡页", isOn: $openSleepWhileSleeping)
+                } header: {
+                    Text("功能")
+                } footer: {
+                    Text("睡眠中打开 App 时直接进入睡眠打卡页。语音输入在本机转写，转写结果作为普通记录保存。")
+                }
+
                 Section("数据") {
                     Text("记录以 Markdown + SQLite 保存在你的服务器。服务器地址与令牌只保存在本机 Keychain。")
                         .font(.caption)
@@ -76,10 +86,12 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("设置")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(inTab ? .large : .inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }
+                if !inTab {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("完成") { dismiss() }
+                    }
                 }
             }
             .onAppear {
@@ -95,7 +107,7 @@ struct SettingsView: View {
                 Button("退出登录", role: .destructive) {
                     Task {
                         await model.logout()
-                        dismiss()
+                        if !inTab { dismiss() }
                     }
                 }
                 Button("取消", role: .cancel) {}

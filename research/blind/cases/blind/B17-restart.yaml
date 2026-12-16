@@ -1,0 +1,15 @@
+id: B17
+title: 重启前后不丢事项、不重复提醒
+tags: [restart, completion]
+steps:
+  - {at: "2027-06-16 21:00", op: record, key: r1, text: "下周一提交报销单"}
+  - {at: "2027-06-18 23:00", op: restart}
+  - {at: "2027-06-21 07:00", op: check, key: c1}
+  - {at: "2027-06-21 12:00", op: record, key: r2, text: "报销单交了"}
+  - {at: "2027-06-21 12:10", op: restart}
+  - {at: "2027-06-21 12:30", op: check, key: c2}
+expect:
+  c1:
+    present: [{match: 报销, sources: [r1]}]
+  c2:
+    present: [{match: 报销, status: done, sources: [r2]}]

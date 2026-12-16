@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Brain · iPhone 定稿设计（第 3 版）</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="v3.css">
+<style>
+  .sdot { position:absolute; left:36px; top:-1px; width:9px; height:9px; border-radius:50%; background:var(--accent); border:2px solid var(--tabbar); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="today" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8 15l2.5 2.5L16 12.5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01" stroke-width="3"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5dfc"/><stop offset="1" stop-color="#ffb547"/></linearGradient>
+    <linearGradient id="logoSt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5856d6"/><stop offset="1" stop-color="#8e6cff"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <h1>Lumora Brain · iPhone 定稿设计（第 3 版）</h1>
+  <p>本版回到第 2 版的主线，不加 AI 主动卡片。底部是原生标签栏：<b>今天 / 功能 / 语音键 / 目标 / 设置</b>。目标和设置与第 2 版一致。外观跟随系统，下方两排分别是浅色和深色。示例数据为虚构，“今天”设为 12 月 19 日周六，方便本周图表有数据。</p>
+  <table class="spec">
+    <tr><th>位置</th><th>内容</th><th>交互</th></tr>
+    <tr><td>今天</td><td>记一笔 + 今日提醒</td><td>点圆圈完成：整行由左向右铺成浅绿，打勾，标题变绿（不划线），时间变成“已完成 · 时刻”，原位不动；全部完成后显示一行提示</td></tr>
+    <tr><td>功能</td><td>多个功能左右滑动切换：睡眠、读书</td><td>睡眠分两层：打卡页和记录卡。上滑拉起记录卡，下滑收回，松手只停在两个位置之一。读书：在读、本周阅读、书架；点一本书看它的划线和想法，右滑或点“‹ 读书”返回</td></tr>
+    <tr><td>语音键</td><td>标签栏正中</td><td><b>长按</b>：顶部灵动岛展开成语音条，边缘出现光晕，实时转写，松手保存为一条记录，按住上移取消。<b>点按</b>：对话页从上方落下，和 Lumora 对话；在页面底部上滑收起，回到原来的页面</td></tr>
+    <tr><td>目标 / 设置</td><td>不变</td><td>沿用第 2 版</td></tr>
+  </table>
+  <p style="margin-top:14px">第 3.1 版改动：完成项只整行变绿、打勾，<b>不加删除线</b>；记录卡收起时只露标题条；功能页新增<b>读书</b>（数据来自微信读书 MCP）；语音条把波形移到顶部一行，转写多于一行也不会挤动布局。</p>
+</header>
+
+<section class="theme"><h2>可交互原型 <span>用鼠标拖动或触控板滑动，与真机手势一致</span></h2></section>
+<div class="proto">
+  <div class="stage" id="stage"></div>
+  <div class="side">
+    <div class="ctl" id="themectl"><button data-t="auto" class="on">跟随系统</button><button data-t="light">浅色</button><button data-t="dark">深色</button></div>
+    <h3>可以试的操作</h3>
+    <ul>
+      <li><b>今天</b>：点提醒前的圆圈，看完成效果；再点一次取消。</li>
+      <li><b>功能 → 睡眠</b>：点“睡觉打卡”进入睡眠中，点“起床打卡”结束。</li>
+      <li>在睡眠页<b>向上拖</b>（或触控板上滑）拉起本周记录卡，卡片内可继续滚动看图表；在卡片顶部<b>向下拖</b>收回。拖到一半松手会自动弹到最近的一层。</li>
+      <li>在打卡页<b>左右拖</b>切换到<b>读书</b>；点一本书看笔记，向右拖或点“‹ 读书”返回。</li>
+      <li>记录卡上方切换<b>周 / 月</b>。</li>
+      <li><b>长按</b>中间的语音键：顶部出现语音条和光晕；松手保存，按住时往上移可取消。</li>
+      <li><b>点按</b>语音键：对话页落下；点下方建议可看示例回答；在最底部的横条<b>向上拖</b>（或按 <kbd>Esc</kbd>）收起。</li>
+    </ul>
+    <h3>落到 SwiftUI 的方式</h3>
+    <ul>
+      <li>标签栏仍用系统 <code>TabView</code>；中间位置是一个不切换页面的标签，用叠加的按钮接管长按和点按（<code>onLongPressGesture</code> + 点按）。</li>
+      <li>功能页：外层 <code>TabView(.page)</code> 左右分页；睡眠里记录卡用拖拽手势，松手按位移和速度吸附到两个位置之一，和系统 sheet 的 detents 手感一致。</li>
+      <li>图表用 Swift Charts：睡眠窗口用 <code>BarMark(yStart:yEnd:)</code>，时长用 <code>BarMark</code> + <code>RuleMark</code>，月历用网格。只做统计，不调用 AI。</li>
+      <li>语音条借鉴灵动岛的形态，在 App 内绘制；转写用系统 Speech 框架在本机完成，保存后走现有 <code>POST /api/v1/records</code>。</li>
+      <li>读书：服务器通过微信读书 MCP 拉取书架、进度和笔记，存一份只读副本，App 只调后端接口，不直接连微信读书；令牌留在服务器。</li>
+      <li>对话页目前只做界面，接口待设计（另开方案），回答必须带原记录出处。</li>
+    </ul>
+  </div>
+</div>
+
+<section class="theme"><h2>浅色模式 <span>系统外观为浅色时</span></h2><div class="row light" id="row-light"></div></section>
+<section class="theme"><h2>深色模式 <span>系统外观为深色时</span></h2><div class="row dark" id="row-dark"></div></section>
+
+<footer>
+  <p>上一版见 <a href="final-v2.html">final-v2.html</a>。睡眠后端设计见 docs/SLEEP.md，App 图标见 <a href="../app-icon/index.html">app-icon</a>（已选 B · L 之光）。</p>
+</footer>
+
+<script>
+/* ================= 数据（虚构） ================= */
+const REM = [
+  { t:'早上自我监测', m:'08:00' },
+  { t:'吉他练习 20 分钟', m:'本周计划 · 周六' },
+  { t:'周六前交报名表', m:'今天截止', pill:'今天截止' },
+  { t:'新日志工具体验第 7 天', m:'体验一周后再考虑改版' },
+  { t:'给房东回电话', m:'18:00', pill:'已过时间' },
+];
+const WEEK = [
+  { d:'一', date:'12/14', bed:'23:52', wake:'07:20' },
+  { d:'二', date:'12/15', bed:'00:41', wake:'07:55' },
+  { d:'三', date:'12/16', bed:'23:46', wake:'07:12' },
+  { d:'四', date:'12/17', bed:'23:58', wake:null },
+  { d:'五', date:'12/18', bed:'01:05', wake:'08:40' },
+  { d:'六', date:'12/19', now:true },
+  { d:'日', date:'12/20' },
+];
+// 12 月 1–18 日每晚时长（小时），null 表示忘记起床打卡
+const BOOKS = [
+  { t:'慢下来的练习', a:'林间', p:62, ch:'第 3 章', notes:12, hl:9, th:3, last:'今天', c:'#5856d6,#a58bff', reading:true },
+  { t:'吉他手的耳朵', a:'K. 莫里斯', p:35, ch:'第 5 章', notes:6, hl:5, th:1, last:'12/16', c:'#ff8a3d,#ffc04d' },
+  { t:'城市与河流', a:'周远', p:100, ch:'已读完', notes:28, hl:22, th:6, last:'12/12', c:'#2f8f7f,#7fd6c2' },
+  { t:'写给自己的工作日志', a:'沈禾', p:18, ch:'第 2 章', notes:3, hl:3, th:0, last:'12/09', c:'#3d4466,#8a93b8' },
+];
+const NOTES = [
+  { ch:'第 3 章 · 小步开始', d:'12/19', hl:'把一件事拆到小得不可能失败，再开始。', th:'吉他也可以这样，每天 10 分钟就算数。' },
+  { ch:'第 3 章 · 小步开始', d:'12/18', hl:'注意力像肌肉，休息也是训练的一部分。' },
+  { ch:'第 2 章 · 记下来', d:'12/16', hl:'记录不是为了回顾得多完整，而是让明天的自己少猜一次。', th:'这就是我想做 Lumora 的原因。' },
+  { ch:'第 1 章 · 慢', d:'12/14', hl:'先慢，后稳，最后才是快。' },
+];
+const READ_WEEK = [40,0,35,50,30,45,25]; // 周一至周日分钟，周六为今天
+const MONTH = [7.4,6.8,7.9,8.2,7.1,6.3,7.6,7.3,6.9,7.7,8.1,7.2,7.0,7.47,7.23,7.43,null,7.58];
+
+/* ================= 工具 ================= */
+const I = (id, st='') => `<svg class="i" ${st}><use href="#${id}"/></svg>`;
+const toMin = s => { const [h,m] = s.split(':').map(Number); return (h < 12 ? h + 24 : h) * 60 + m; }; // 跨午夜
+const fmt = min => `${Math.floor(min/60)}:${String(Math.round(min%60)).padStart(2,'0')}`;
+const clock = min => { min = ((Math.round(min) % 1440) + 1440) % 1440; return `${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`; };
+const done0 = () => ({ 0:'07:58', 3:'11:05' });
+
+/* ================= 屏幕片段 ================= */
+const status = t => `<div class="island"></div><div class="status"><span class="num">${t}</span><span class="bat"></span></div>`;
+
+const tabbar = (on, o={}) => {
+  const left = REM.length - Object.keys(o.done || {}).length;
+  const tab = (k, ic, name, extra='') => `<div class="tab ${on===k?'on':''}" data-tab="${k}">${I(ic)}${name}${extra}</div>`;
+  return `<div class="tabbar">
+    ${tab('today','today','今天', left ? `<span class="badge">${left}</span>` : '')}
+    ${tab('feat','grid','功能', o.sleeping ? '<span class="sdot"></span>' : '')}
+    <div class="tab mic"><div class="micbtn ${o.listen?'listen press':''}">${I('wave')}</div></div>
+    ${tab('goals','target','目标')}
+    ${tab('settings','gear','设置')}
+  </div>`;
+};
+
+const rrow = (r, i, done) => `<div class="rr ${done[i]?'done':''}" data-i="${i}">
+  <div class="cb">${I('check')}</div>
+  <div><div class="tt">${r.t}</div><div class="mt">${done[i] ? '已完成 · ' + done[i] : r.m}</div></div>
+  ${r.pill ? `<span class="pill">${r.pill}</span>` : ''}</div>`;
+
+const remCard = done => {
+  const n = Object.keys(done).length, all = REM.length;
+  return `<div class="lbl"><span>今日提醒</span><span class="cnt">${n} / ${all}</span></div>
+    <div class="prog"><div class="bar"><i style="width:${n/all*100}%"></i></div><span>${n===all ? '全部完成' : `还剩 ${all-n} 项`}</span></div>
+    <div class="rlist">${REM.map((r,i) => rrow(r,i,done)).join('')}</div>
+    <div class="allset ${n===all?'on':''}">今天的提醒都完成了</div>`;
+};
+
+const todayView = st => `<div class="scroll">
+  <div class="hd"><div><div class="hi">12月19日 周六</div><div class="t">今天</div></div><div class="btns"><span class="round">${I('plus')}</span></div></div>
+  <div class="card compose"><span class="pen">${I('pen')}</span>记下一个想法，或刚才发生的事</div>
+  <div class="card remcard">${remCard(st.done)}</div>
+</div>`;
+
+const ring = (len, a, b, c, faded) => `<div class="ringwrap">
+  <svg width="196" height="196" viewBox="0 0 196 196"><circle cx="98" cy="98" r="86" stroke="var(--track)" stroke-width="12" fill="none"/>
+  <circle cx="98" cy="98" r="86" stroke="url(#ringG)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${len} 541" transform="rotate(-90 98 98)" ${faded?'opacity=".35"':''}/></svg>
+  <div class="mid"><div class="a">${a}</div><div class="b num">${b}</div><div class="c">${c}</div></div></div>`;
+
+const checkInner = st => {
+  const L = st.last || { bed:'01:05', wake:'08:40' };
+  const dur = toMin(L.wake) - toMin(L.bed);
+  return st.sleeping ? `
+    <div class="hd"><div><div class="hi">12月20日 周日</div><div class="t">早上好</div></div></div>
+    ${ring(502, '睡眠中', '7:26', '23:46 开始')}
+    <div class="kv"><div><div class="k">入睡打卡</div><div class="v num">23:46</div></div><div><div class="k">现在</div><div class="v num">07:12</div></div></div>
+    <div class="bigwake">${I('sun')} 起床打卡</div>
+    <div class="ghost">修改入睡时间 · 取消这次打卡</div>` : `
+    <div class="hd"><div><div class="hi">12月19日 周六</div><div class="t">晚上好</div></div></div>
+    ${ring(Math.round(dur/480*541), '上一晚', fmt(dur), `${L.bed} – ${L.wake}`, true)}
+    <div class="kv"><div><div class="k">上次入睡</div><div class="v num">${L.bed}</div></div><div><div class="k">上次起床</div><div class="v num">${L.wake}</div></div></div>
+    <div class="bigsleep">${I('moon')} 睡觉打卡</div>
+    <div class="ghost">打卡后开始计时，醒来点“起床打卡”</div>`;
+};
+
+/* ---------- 记录卡：周 ---------- */
+function weekBody() {
+  const ok = WEEK.filter(n => n.wake), beds = WEEK.filter(n => n.bed);
+  const durs = ok.map(n => toMin(n.wake) - toMin(n.bed));
+  const avgDur = durs.reduce((a,b)=>a+b,0) / durs.length;
+  const bm = beds.map(n => toMin(n.bed)), avgBed = bm.reduce((a,b)=>a+b,0) / bm.length;
+  const wm = ok.map(n => toMin(n.wake)), avgWake = wm.reduce((a,b)=>a+b,0) / wm.length;
+  const sd = a => { const m = a.reduce((x,y)=>x+y,0)/a.length; return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/a.length); };
+  const sdBed = sd(bm), sdWake = sd(wm);
+  // 窗口图：纵轴 22:00 → 10:00
+  const A0 = toMin('22:00'), SPAN = 720, y = m => (m - A0) / SPAN * 100;
+  const cols = WEEK.map(n => {
+    if (n.now) return `<div class="col"><div class="bar now" style="top:${y(toMin('23:30'))}%;height:6%"></div></div>`;
+    if (!n.bed) return `<div class="col"></div>`;
+    const t = y(toMin(n.bed)), h = n.wake ? y(toMin(n.wake)) - t : 9;
+    return `<div class="col"><div class="bar ${n.wake?'':'miss'}" style="top:${t}%;height:${h}%"></div></div>`;
+  }).join('');
+  const yl = ['22','0','2','4','6','8','10'].map((l,i) => `<span style="top:${i*16.667}%">${l}${i===0||i===6?'点':''}</span>`).join('');
+  const gl = [0,1,2,3,4,5,6].map(i => `<i style="top:${i*16.667}%"></i>`).join('');
+  // 时长柱：0–9 小时
+  const durCols = WEEK.map(n => {
+    if (n.bed && n.wake) { const d = toMin(n.wake) - toMin(n.bed); return `<div class="c"><b>${fmt(d)}</b><i style="height:${d/540*100}%"></i></div>`; }
+    if (n.bed) return `<div class="c"><b style="color:var(--warn)">缺</b><i class="miss"></i></div>`;
+    return `<div class="c"><b>&nbsp;</b></div>`;
+  }).join('');
+  // 时间分布条
+  const strip = (lab, from, to, vals, avg, s, cls, ticks) => {
+    const p = m => (m - toMin(from)) / (toMin(to) - toMin(from)) * 100;
+    return `<div class="strip"><span class="lab">${lab}</span><div class="tr">
+      <div class="band" style="left:${p(avg-s)}%;width:${p(avg+s)-p(avg-s)}%"></div>
+      ${vals.map(v => `<span class="dot ${cls}" style="left:${p(v)}%"></span>`).join('')}
+      <span class="mk" style="left:${p(avg)}%"></span>
+      <div class="ax">${ticks.map(t=>`<span>${t}</span>`).join('')}</div></div></div>`;
+  };
+  const rows = WEEK.filter(n => n.bed).slice().reverse().map(n => n.wake
+    ? `<div class="hrow"><span class="d">${n.date} 周${n.d}</span><span class="r num">${n.bed} → ${n.wake}</span><span class="du num">${fmt(toMin(n.wake)-toMin(n.bed))}</span></div>`
+    : `<div class="hrow miss"><span class="d">${n.date} 周${n.d}</span><span class="r num">${n.bed} → —</span><span class="du">未记起床</span></div>`).join('');
+  return `
+    <div class="wknav"><span class="a">‹</span><span>12月14日 – 20日 · 本周</span><span class="a off">›</span></div>
+    <div class="st4">
+      <div><div class="k">平均时长</div><div class="v num">${fmt(avgDur)}</div><div class="d up">比上周多 24 分</div></div>
+      <div><div class="k">记录</div><div class="v num">5 晚</div><div class="d">1 晚未记起床</div></div>
+      <div><div class="k">平均入睡</div><div class="v num">${clock(avgBed)}</div><div class="d">前后浮动 ±${Math.round(sdBed)} 分</div></div>
+      <div><div class="k">平均起床</div><div class="v num">${clock(avgWake)}</div><div class="d">前后浮动 ±${Math.round(sdWake)} 分</div></div>
+    </div>
+    <div class="sect"><div class="h">每晚睡眠窗口<span>从入睡到起床</span></div>
+      <div class="vwin"><div class="yax">${yl}</div><div class="cols"><div class="grid">${gl}</div>${cols}</div></div>
+      <div class="xax"><div></div><div>${WEEK.map(n=>`<span class="${n.now?'t':''}">${n.now?'今晚':n.d}</span>`).join('')}</div></div>
+    </div>
+    <div class="sect"><div class="h">每晚时长<span>虚线为本周平均</span></div>
+      <div class="dur">${durCols}<div class="avg" style="bottom:${avgDur/540*100}%"><span>平均<br>${fmt(avgDur)}</span></div></div>
+      <div class="xax" style="grid-template-columns:30px 1fr"><div></div><div>${WEEK.map(n=>`<span>${n.d}</span>`).join('')}</div></div>
+    </div>
+    <div class="sect"><div class="h">入睡与起床时间<span>竖线为平均，阴影为常见范围</span></div>
+      ${strip('入睡','23:00','02:00',bm,avgBed,sdBed,'',['23:00','00:00','01:00','02:00'])}
+      ${strip('起床','06:30','09:30',wm,avgWake,sdWake,'w',['06:30','07:30','08:30','09:30'])}
+    </div>
+    <div class="sect nights"><div class="h">每晚明细<span>点一晚可修改</span></div>${rows}</div>
+    <div class="recnote">睡眠只做记录，不参与 AI 分析</div>`;
+}
+
+/* ---------- 记录卡：月 ---------- */
+function monthBody() {
+  const vals = MONTH.filter(v => v != null), avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+  const lv = h => h < 6.5 ? 'l1' : h < 7 ? 'l2' : h < 7.5 ? 'l3' : 'l4';
+  const lead = 1; // 12 月 1 日是周二，周一开头空 1 格
+  let cells = ['一','二','三','四','五','六','日'].map(d => `<div class="wd">${d}</div>`).join('');
+  cells += '<div></div>'.repeat(lead);
+  for (let d = 1; d <= 31; d++) {
+    const v = MONTH[d-1];
+    const cls = d === 19 ? 'today' : d > 19 ? '' : v == null ? 'miss' : lv(v);
+    cells += `<div class="d ${cls}">${d}</div>`;
+  }
+  const bins = [['< 6.5 时', v => v < 6.5], ['6.5–7', v => v >= 6.5 && v < 7], ['7–7.5', v => v >= 7 && v < 7.5], ['≥ 7.5 时', v => v >= 7.5]];
+  const hist = bins.map(([l,f]) => { const c = vals.filter(f).length; return `<div class="hist"><span>${l}</span><i style="width:${c/vals.length*100}%"></i><span>${c}</span></div>`; }).join('');
+  return `
+    <div class="wknav"><span class="a">‹</span><span>2026 年 12 月</span><span class="a off">›</span></div>
+    <div class="st4">
+      <div><div class="k">平均时长</div><div class="v num">${fmt(avg*60)}</div><div class="d up">比 11 月多 12 分</div></div>
+      <div><div class="k">记录</div><div class="v num">${MONTH.length} 晚</div><div class="d">${MONTH.length - vals.length} 晚未记起床</div></div>
+      <div><div class="k">最早入睡</div><div class="v num">23:31</div><div class="d">12/03</div></div>
+      <div><div class="k">最晚入睡</div><div class="v num">01:22</div><div class="d">12/06</div></div>
+    </div>
+    <div class="sect"><div class="h">每晚时长<span>颜色越深睡得越久</span></div>
+      <div class="cal">${cells}</div>
+      <div class="legend"><span><i style="background:rgba(125,108,255,.22)"></i>&lt;6.5</span><span><i style="background:rgba(125,108,255,.45)"></i>6.5–7</span><span><i style="background:rgba(125,108,255,.75)"></i>7–7.5</span><span><i style="background:#5a46e6"></i>≥7.5</span><span><i style="border:1.5px dashed var(--warn)"></i>缺</span></div>
+    </div>
+    <div class="sect"><div class="h">时长分布<span>本月 ${vals.length} 晚完整记录</span></div>${hist}</div>
+    <div class="recnote">睡眠只做记录，不参与 AI 分析</div>`;
+}
+
+const recBody = range => `<div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="seg2"><span data-r="week" class="${range==='week'?'on':''}">周</span><span data-r="month" class="${range==='month'?'on':''}">月</span></div>
+    <span style="font-size:11.5px;color:var(--sub)">默认显示本周</span></div>
+  <div class="rbody">${range === 'month' ? monthBody() : weekBody()}</div>`;
+
+const cover = (b, w, h) => `<span class="cover" style="width:${w}px;height:${h}px;background:linear-gradient(160deg,${b.c})"><i>${b.t}</i></span>`;
+const readView = st => {
+  const b0 = BOOKS[0], tot = READ_WEEK.reduce((a,b)=>a+b,0), mx = Math.max(...READ_WEEK);
+  return `<div class="bookp"><div class="bscroll blist">
+    <div class="hd"><div><div class="hi">来自微信读书 · 21:30 同步</div><div class="t">读书</div></div></div>
+    <div class="card nowread book" data-b="0">${cover(b0,62,86)}
+      <div style="flex:1;min-width:0"><div class="lbl"><span>在读</span></div><div class="bt">${b0.t}</div><div class="ba">${b0.a} · ${b0.ch}</div>
+      <div class="prog" style="margin-top:8px"><div class="bar"><i style="width:${b0.p}%;background:var(--accent)"></i></div><span>${b0.p}%</span></div>
+      <div class="ba" style="margin-top:6px">今天读了 25 分钟 · ${b0.notes} 条笔记 ›</div></div></div>
+    <div class="card"><div class="lbl"><span>本周阅读</span><span>5 天在读 · 新增笔记 9 条</span></div>
+      <div class="rtot num">${fmt(tot)}<small> 小时</small></div>
+      <div class="rweek">${READ_WEEK.map((m,i)=>`<div><i style="height:${m? Math.max(8,m/mx*100):4}%" class="${m?'':'z'} ${i===5?'t':''}"></i><span class="${i===5?'tt':''}">${i===5?'今':'一二三四五六日'[i]}</span></div>`).join('')}</div></div>
+    <div class="card" style="padding-top:8px;padding-bottom:4px"><div class="lbl" style="margin:4px 0 2px"><span>书架 · 按最近阅读</span><span>${BOOKS.length} 本</span></div>
+      ${BOOKS.map((b,i)=>`<div class="brow book" data-b="${i}">${cover(b,38,52)}<div style="flex:1;min-width:0"><div class="bt2">${b.t}</div><div class="ba">${b.a} · ${b.p===100?'已读完':'读到 '+b.p+'%'} · ${b.last}</div></div><span class="nc">${b.notes} 条笔记 ${I('chev')}</span></div>`).join('')}</div>
+    <div class="recnote">笔记只读展示，修改请在微信读书里进行</div>
+  </div>
+  <div class="bookdet ${st.book?'open':''}"><div class="bscroll bdet">
+    <div class="bback">‹ 读书</div>
+    <div class="bhead">${cover(b0,74,102)}<div><div class="bt" style="font-size:19px">${b0.t}</div><div class="ba">${b0.a}</div><div class="ba" style="margin-top:6px">读到 ${b0.p}% · ${b0.ch} · 共读 6 小时 40 分</div></div></div>
+    <div class="seg2" style="margin:14px 0 4px;display:inline-flex"><span class="on">全部 ${b0.notes}</span><span>划线 ${b0.hl}</span><span>想法 ${b0.th}</span></div>
+    ${NOTES.map(n=>`<div class="note"><div class="nmeta"><span>${n.ch}</span><span>${n.d}</span></div><div class="hl">${n.hl}</div>${n.th?`<div class="th"><b>我的想法</b>${n.th}</div>`:''}</div>`).join('')}
+    <div class="recnote">还有 8 条，继续下滑加载</div>
+  </div></div></div>`;
+};
+
+const featView = st => `
+  <div class="fhead"><b class="fname">${st.page === 1 ? '读书' : '睡眠'}</b><span class="dots"><i class="${st.page===1?'':'on'}"></i><i class="${st.page===1?'on':''}"></i></span></div>
+  <div class="hpager"><div class="htrack" style="transform:translateX(${st.page===1?'-100%':'0'})">
+    <div class="hpage">
+      <div class="checkp ${st.sleeping?'sleeping':''}" style="${st.open?'transform:scale(.94);opacity:.55':''}">${checkInner(st)}</div>
+      <div class="reccard ${st.open?'open':''}"><div class="rgrab"></div>
+        <div class="peek"><span>睡眠记录</span><span class="s"><span class="pt">${st.open ? '下拉收起' : '本周平均 7:26 · 上滑查看'}</span>${I('chev')}</span></div>
+        <div class="rscroll">${recBody(st.range || 'week')}</div></div>
+    </div>
+    <div class="hpage">${readView(st)}</div>
+  </div></div>`;
+
+const goalsView = () => `<div class="scroll">
+  <div class="hd"><div><div class="t">目标</div></div><div class="btns"><span class="round">${I('plus')}</span></div></div>
+  <div class="sec-t">长期目标</div>
+  <div class="glist">
+    <div class="gr" style="display:block"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">吉他每周练 4 次</b><span class="ok" style="font-size:12px">进行中</span></div><div style="font-size:12.5px;color:var(--sub);margin-top:3px">下一步：周六练 20 分钟</div><div style="font-size:11.5px;color:var(--sub);margin-top:2px">本周 3 / 4 · 6 条关联记录</div></div>
+    <div class="gr" style="display:block"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">每天早上自我监测</b><span class="ok" style="font-size:12px">进行中</span></div><div style="font-size:12.5px;color:var(--sub);margin-top:3px">下一步：继续每天 08:00 记录</div></div>
+  </div>
+  <div class="sec-t">项目</div>
+  <div class="glist">
+    <div class="gr" style="display:block"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">新日志工具</b><span style="font-size:12px;color:var(--warn)">体验中</span></div><div style="font-size:12.5px;color:var(--sub);margin-top:3px">下一步：体验满一周后决定是否改版</div><div style="font-size:11.5px;color:var(--sub);margin-top:2px">2 天没有进展 · 4 条关联记录</div></div>
+  </div>
+  <div class="foot-note" style="margin-top:-8px">与现有 GoalsView 一致，本版不改动。</div>
+</div>`;
+
+const settingsView = () => `<div class="scroll">
+  <div class="hd"><div><div class="t">设置</div></div></div>
+  <div class="sec-t">连接</div>
+  <div class="glist">
+    <div class="gr"><span class="ic" style="background:#0a84ff">${I('server')}</span>服务器<span class="v">brain.example.com <span class="chev">${I('chev')}</span></span></div>
+    <div class="gr"><span class="ic" style="background:#8e8e93">${I('key')}</span>访问令牌<span class="v">已存于钥匙串 <span class="chev">${I('chev')}</span></span></div>
+    <div class="gr" style="font-size:13px"><span class="ok">● 连接正常</span><span class="v" style="color:var(--accent)">测试连接</span></div>
+  </div>
+  <div class="sec-t">外观与通知</div>
+  <div class="glist">
+    <div class="gr"><span class="ic" style="background:#5856d6">${I('half')}</span>外观<span class="seg3"><span class="on">跟随系统</span><span>浅色</span><span>深色</span></span></div>
+    <div class="gr"><span class="ic" style="background:#ff3b30">${I('bell')}</span>提醒通知<span class="toggle"></span></div>
+    <div class="gr"><span class="ic" style="background:#3d4466">${I('moon')}</span>睡眠中直达打卡页<span class="toggle"></span></div>
+  </div>
+  <div class="sec-t">服务器能力（只读）</div>
+  <div class="glist">
+    <div class="gr"><span class="ic" style="background:#af52de">${I('spark')}</span>AI 分析<span class="v">已开启 · 服务器决定</span></div>
+    <div class="gr"><span class="ic" style="background:#30b0a0">${I('doc')}</span>记录存储<span class="v">Markdown + SQLite</span></div>
+  </div>
+  <div class="foot-note">睡眠打卡只做记录，不参与 AI 分析。服务器地址与令牌只保存在本机钥匙串。</div>
+  <div class="glist"><div class="gr">版本<span class="v">0.3.0</span></div><div class="gr red">退出登录</div></div>
+</div>`;
+
+const VOICE_TEXT = '明天上午十点前把报名表交了，顺便问一下截止时间';
+const voiceIn = (mode, text) => mode === 'saved'
+  ? `<div class="in"><div class="row"><span class="okdot">${I('check')}</span><span class="lab" style="color:#7fe0c9">已记下</span><span class="rt">已保存为一条记录</span></div><div class="txt">${text}</div></div>`
+  : `<div class="in"><div class="row"><span class="orb"></span><span class="lab">${mode==='cancel'?'松手取消':'正在听…'}</span>
+       <div class="wave">${Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*137%1000)/1000}s;animation-duration:${.7+(i*53%50)/100}s"></i>`).join('')}</div></div>
+     <div class="txt">${text}<span class="cur"></span></div>
+     <div class="hint">松开保存为记录 · 上移取消</div></div>`;
+
+const LOGO = `<svg viewBox="0 0 1024 1024" width="34" height="34"><rect width="1024" height="1024" fill="#f7f5ff"/><g transform="translate(-42 0)"><path d="M372 250 V650 Q372 742 464 742 H600" fill="none" stroke="url(#logoSt)" stroke-width="128" stroke-linecap="round" stroke-linejoin="round"/><circle cx="736" cy="742" r="64" fill="#ffb547"/></g></svg>`;
+
+const chatMsgs = () => `
+  <div class="day">今天 21:50</div>
+  <div class="mu">这周吉他练了几次？</div>
+  <div class="ma"><div class="bub">本周记录里提到练吉他 3 次：周一练了 20 分钟；周三只练了 10 分钟，手指有点疼；周五练了 25 分钟。今天的“吉他练习 20 分钟”还没完成。</div>
+    <div class="cites"><span class="cite">${I('doc')}12/14 记录</span><span class="cite">${I('doc')}12/16 记录</span><span class="cite">${I('doc')}12/18 记录</span></div></div>
+  <div class="mu">报名表交了吗？</div>
+  <div class="ma"><div class="bub">还没看到“已交”的记录。12/13 你写的是“周六前交报名表”，它在今天的提醒里，还没打勾。</div>
+    <div class="cites"><span class="cite">${I('doc')}12/13 记录</span><span class="cite">${I('today')}今日提醒</span></div></div>`;
+
+const chatView = open => `<div class="chat ${open?'open':''}">
+  <div class="status" style="flex:0 0 46px"><span class="num">21:50</span><span class="bat"></span></div>
+  <div class="ch"><span class="logo">${LOGO}</span><div><div class="n">Lumora</div><div class="s">根据你的记录回答，附原文出处</div></div><span class="new">新对话</span></div>
+  <div class="msgs">${chatMsgs()}</div>
+  <div class="sugg"><span>这周我做了什么</span><span>最近在纠结什么</span><span>上次说要改版是哪天</span></div>
+  <div class="inbar"><span class="ph">问问你的记录…</span><span class="mi">${I('mic')}</span><span class="go">${I('up')}</span></div>
+  <div class="upgrab"><i></i>上滑回到主页</div>
+</div>`;
+
+function screenHTML(st) {
+  const v = k => st.tab === k ? 'on' : '';
+  return `${status(st.time || '21:48')}
+    <div class="views">
+      <div class="view ${v('today')}" data-v="today">${todayView(st)}</div>
+      <div class="view ${v('feat')} ${st.open?'cardopen':''}" data-v="feat">${featView(st)}</div>
+      <div class="view ${v('goals')}" data-v="goals">${goalsView()}</div>
+      <div class="view ${v('settings')}" data-v="settings">${settingsView()}</div>
+    </div>
+    ${tabbar(st.tab, { done:st.done, sleeping:st.sleeping, listen:st.voice==='listen' })}
+    <div class="vdim ${st.voice?'on':''}"></div><div class="aura ${st.voice==='listen'?'on':''}"></div>
+    <div class="vo ${st.voice?'on':''} ${st.voice==='saved'?'saved':''}">${voiceIn(st.voice || 'listen', st.voice ? VOICE_TEXT : '')}</div>
+    ${chatView(st.chat)}
+    <div class="homeind"></div>`;
+}
+const phone = st => `<div class="phone"><div class="screen">${screenHTML(st)}</div></div>`;
+
+/* ================= 静态画廊 ================= */
+const base = { tab:'today', done:done0(), sleeping:false, open:false, range:'week', page:0 };
+const SHOTS = [
+  [{ }, '<b>① 今天</b>：记一笔 + 今日提醒。已完成的两项整行浅绿、打勾、标题变绿（不划线），时间换成完成时刻，位置不变。角标只计剩余项。'],
+  [{ tab:'feat', time:'22:30' }, '<b>② 功能 · 睡眠（睡前）</b>：上方是打卡页，环里显示上一晚。底部露出记录卡的顶边，提示可以上滑。右上角是功能名和分页点，左右滑切换功能。'],
+  [{ tab:'feat', sleeping:true, time:'07:12' }, '<b>③ 睡眠中</b>：与之前确认的样式一致。打卡后“功能”标签上出现一个小圆点。醒来打开 App 直接落在这一页。'],
+  [{ tab:'feat', open:true, time:'22:30' }, '<b>④ 本周记录卡（上滑后）</b>：卡片盖住打卡页，后面的打卡页缩小变暗。默认显示本周：四个统计、每晚睡眠窗口（竖向，时间从上往下）。没有补卡按钮。'],
+  [{ tab:'feat', open:true, time:'22:30', scroll:330 }, '<b>⑤ 记录卡继续往下</b>：每晚时长柱（虚线为平均）、入睡与起床时间分布（点为每晚，竖线为平均，阴影为常见范围）、每晚明细。卡片内滚到顶后再下拉才会收回。'],
+  [{ tab:'feat', open:true, range:'month', time:'22:30' }, '<b>⑥ 切到“月”</b>：月历热图，颜色越深睡得越久，虚线框是忘记起床打卡的晚上；下面是时长分布。'],
+  [{ tab:'feat', page:1, time:'21:55' }, '<b>读书</b>：左滑到第二个功能。在读的书、本周阅读时长（每天一根柱）、书架按最近阅读排序，每本显示进度和笔记数。数据来自微信读书，只读。'],
+  [{ tab:'feat', page:1, book:true, time:'21:55' }, '<b>书籍笔记</b>：点一本书进入。划线按时间倒序，带章节和日期；有想法的划线下面附“我的想法”。可以按全部 / 划线 / 想法筛选。右滑返回。'],
+  [{ voice:'listen', time:'21:52' }, '<b>⑦ 长按语音键</b>：灵动岛向下展开成语音条，顶行是光球、状态和波形，转写文字在下面，最多两行，多了也不挤动波形；屏幕边缘出现流动的光晕。松手保存为一条记录，按住上移取消。'],
+  [{ voice:'saved', time:'21:52' }, '<b>⑧ 松手之后</b>：语音条顶行变成“已记下”，下面完整显示刚才的话（最多两行），约 1.5 秒后缩回灵动岛。记录走现有的保存与离线草稿逻辑。'],
+  [{ chat:true, time:'21:50' }, '<b>⑨ 点按语音键：和 Lumora 对话</b>：页面从上方落下，上面是对话，下面是输入框，可以打字或点麦克风。每个回答下方附原记录出处。最底部横条上滑收起，回到原页面。'],
+  [{ tab:'settings', time:'21:52' }, '<b>⑩ 设置</b>：与第 2 版相同，只把“睡眠中直达睡眠页”改为“睡眠中直达打卡页”。'],
+];
+const NUM = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭';
+SHOTS.forEach((s, i) => { s[1] = s[1].replace(/^<b>(?:[①-⑳] )?/, `<b>${NUM[i]} `); });
+for (const id of ['row-light','row-dark']) {
+  const row = document.getElementById(id);
+  row.innerHTML = SHOTS.map(([s, cap]) => `<div class="shot">${phone({ ...base, ...s })}<div class="cap">${cap}</div></div>`).join('');
+  const fix = () => SHOTS.forEach(([s], i) => { if (s.scroll) row.children[i].querySelector('.rscroll').scrollTop = s.scroll; });
+  fix(); addEventListener('load', fix); setTimeout(fix, 300);
+  row.querySelectorAll('.vo.on').forEach(el => el.querySelectorAll('.cur').forEach(c => c.remove()));
+}
+
+/* ================= 可交互原型 ================= */
+const P = { ...base, done:done0(), last:null };
+const stage = document.getElementById('stage');
+stage.innerHTML = phone(P);
+const root = stage.querySelector('.screen');
+const mq = matchMedia('(prefers-color-scheme: dark)');
+let themeMode = 'auto';
+const applyTheme = () => { const t = themeMode === 'auto' ? (mq.matches ? 'dark' : 'light') : themeMode; stage.className = 'stage ' + t; };
+applyTheme(); mq.addEventListener('change', applyTheme);
+document.getElementById('themectl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  themeMode = b.dataset.t; document.querySelectorAll('#themectl button').forEach(x => x.classList.toggle('on', x === b)); applyTheme();
+});
+const $ = s => root.querySelector(s);
+const setTime = t => $('.status .num').textContent = t;
+
+// 标签切换
+function refreshTabbar() {
+  const left = REM.length - Object.keys(P.done).length;
+  const t = $('.tab[data-tab="today"]'); const b = t.querySelector('.badge');
+  if (left) { if (b) b.textContent = left; else t.insertAdjacentHTML('beforeend', `<span class="badge">${left}</span>`); } else if (b) b.remove();
+  const f = $('.tab[data-tab="feat"]'), d = f.querySelector('.sdot');
+  if (P.sleeping && !d) f.insertAdjacentHTML('beforeend', '<span class="sdot"></span>'); if (!P.sleeping && d) d.remove();
+}
+root.querySelector('.tabbar').addEventListener('click', e => {
+  const t = e.target.closest('.tab[data-tab]'); if (!t) return;
+  P.tab = t.dataset.tab;
+  root.querySelectorAll('.tab[data-tab]').forEach(x => x.classList.toggle('on', x === t));
+  root.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.dataset.v === P.tab));
+  setTime(P.tab === 'feat' ? (P.sleeping ? '07:12' : '22:30') : '21:48');
+});
+
+// 今日提醒：点击完成 / 取消
+$('.remcard').addEventListener('click', e => {
+  const r = e.target.closest('.rr'); if (!r) return;
+  const i = +r.dataset.i;
+  if (P.done[i]) delete P.done[i]; else P.done[i] = '21:48';
+  r.classList.toggle('done', !!P.done[i]);
+  r.querySelector('.mt').textContent = P.done[i] ? '已完成 · ' + P.done[i] : REM[i].m;
+  const n = Object.keys(P.done).length, all = REM.length;
+  $('.remcard .cnt').textContent = `${n} / ${all}`;
+  $('.remcard .prog i').style.width = n/all*100 + '%';
+  $('.remcard .prog span').textContent = n === all ? '全部完成' : `还剩 ${all-n} 项`;
+  $('.remcard .allset').classList.toggle('on', n === all);
+  refreshTabbar();
+});
+
+// 睡眠打卡
+const chk = $('.checkp'), card = $('.reccard'), rs = $('.rscroll'), hp = $('.hpager'), ht = $('.htrack');
+chk.addEventListener('click', e => {
+  if (e.target.closest('.bigsleep')) { P.sleeping = true; }
+  else if (e.target.closest('.bigwake')) { P.sleeping = false; P.last = { bed:'23:46', wake:'07:12' }; }
+  else return;
+  chk.classList.toggle('sleeping', P.sleeping); chk.innerHTML = checkInner(P);
+  setTime(P.sleeping ? '07:12' : '22:30'); refreshTabbar();
+});
+// 周 / 月
+rs.addEventListener('click', e => {
+  const s = e.target.closest('.seg2 span'); if (!s) return;
+  P.range = s.dataset.r; rs.innerHTML = recBody(P.range); rs.scrollTop = 0;
+});
+
+// 记录卡吸附 + 功能左右分页
+const OPEN_Y = 10, PEEK = 62;
+const closedY = () => hp.clientHeight - PEEK;
+function chkProgress(p) { chk.style.transform = `scale(${1 - .06*p})`; chk.style.opacity = 1 - .45*p; }
+function setOpen(o) {
+  P.open = o; card.classList.remove('drag'); chk.classList.remove('drag');
+  card.style.transform = ''; card.classList.toggle('open', o); chkProgress(o ? 1 : 0);
+  root.querySelector('.view[data-v="feat"]').classList.toggle('cardopen', o);
+  card.querySelector('.pt').textContent = o ? '下拉收起' : '本周平均 7:26 · 上滑查看';
+  if (!o) rs.scrollTop = 0;
+}
+const det = $('.bookdet'), blist = $('.blist'), bdet = $('.bdet');
+let bookOpen = false;
+function setBook(o) { bookOpen = o; det.classList.remove('drag'); det.style.transform = ''; det.classList.toggle('open', o); if (o) bdet.scrollTop = 0; }
+const curScroll = () => P.page === 1 ? (bookOpen ? bdet : blist) : rs;
+function setPage(p) {
+  P.page = Math.max(0, Math.min(1, p)); ht.classList.remove('drag'); ht.style.transform = `translateX(${-P.page*100}%)`;
+  $('.fname').textContent = P.page ? '读书' : '睡眠';
+  root.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === P.page));
+}
+let g = null;
+hp.addEventListener('pointerdown', e => {
+  if (e.target.closest('.bigsleep,.bigwake,.seg2 span')) return;
+  g = { x:e.clientX, y:e.clientY, t:performance.now(), axis:null, mode:null, el:curScroll(), tgt:e.target, onCard:!!e.target.closest('.reccard') };
+  g.st0 = g.el.scrollTop;
+  hp.setPointerCapture(e.pointerId);
+});
+hp.addEventListener('pointermove', e => {
+  if (!g) return;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (!g.axis && Math.hypot(dx, dy) > 6) {
+    g.axis = (Math.abs(dx) > Math.abs(dy) && !P.open) ? 'x' : 'y';
+    if (g.axis === 'y') g.mode = P.page === 1 ? 'scroll' : P.open ? ((dy < 0 || rs.scrollTop > 0) && g.onCard ? 'scroll' : 'card') : 'card';
+    if (g.axis === 'x' && P.page === 1 && bookOpen) g.axis = 'back';
+  }
+  if (g.axis === 'back') {
+    det.classList.add('drag'); det.style.transform = `translateX(${Math.max(0, dx)}px)`;
+  } else if (g.axis === 'x') {
+    ht.classList.add('drag'); let off = dx;
+    if ((P.page === 0 && dx > 0) || (P.page === 1 && dx < 0)) off = dx / 3;
+    ht.style.transform = `translateX(calc(${-P.page*100}% + ${off}px))`;
+  } else if (g.mode === 'scroll') {
+    g.el.scrollTop = g.st0 - dy;
+  } else if (g.mode === 'card') {
+    const c = closedY(), base0 = P.open ? OPEN_Y : c;
+    let yy = base0 + dy; if (yy < OPEN_Y) yy = OPEN_Y + (yy - OPEN_Y) / 4; if (yy > c) yy = c + (yy - c) / 4;
+    card.classList.add('drag'); chk.classList.add('drag');
+    card.style.transform = `translateY(${yy}px)`; chkProgress(Math.max(0, Math.min(1, (c - yy) / (c - OPEN_Y))));
+  }
+});
+hp.addEventListener('pointerup', e => {
+  if (!g) return;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y, v = dy / Math.max(1, performance.now() - g.t);
+  if (g.axis === 'back') {
+    setBook(!(dx > 70 || dx / Math.max(1, performance.now() - g.t) > .5));
+  } else if (g.axis === 'x') {
+    const vx = dx / Math.max(1, performance.now() - g.t);
+    setPage(P.page + ((dx < -hp.clientWidth*.2 || vx < -.5) ? 1 : (dx > hp.clientWidth*.2 || vx > .5) ? -1 : 0));
+  } else if (g.mode === 'card') {
+    setOpen(P.open ? !(dy > 90 || v > .45) : (dy < -70 || v < -.45));
+  } else if (!g.axis && g.tgt.closest('.peek, .rgrab')) {
+    setOpen(!P.open);
+  } else if (!g.axis && g.tgt.closest('.bback')) {
+    setBook(false);
+  } else if (!g.axis && g.tgt.closest('.book')) {
+    setBook(true);
+  }
+  g = null;
+});
+hp.addEventListener('pointercancel', () => { if (g) { setOpen(P.open); setPage(P.page); g = null; } });
+// 触控板 / 滚轮
+let wAcc = 0, wLock = 0;
+hp.addEventListener('wheel', e => {
+  e.preventDefault();
+  const now = performance.now();
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    if (P.open || bookOpen || now < wLock) return;
+    wAcc += e.deltaX; if (Math.abs(wAcc) > 60) { setPage(P.page + Math.sign(wAcc)); wAcc = 0; wLock = now + 700; }
+    return;
+  }
+  if (P.page !== 0) { curScroll().scrollTop += e.deltaY; return; }
+  if (!P.open) {
+    if (now < wLock) return;
+    if (e.deltaY > 0) { wAcc += e.deltaY; if (wAcc > 40) { setOpen(true); wAcc = 0; wLock = now + 700; } }
+  } else {
+    if (rs.scrollTop <= 0 && e.deltaY < 0) {
+      if (now < wLock) return;
+      wAcc += e.deltaY; if (wAcc < -40) { setOpen(false); wAcc = 0; wLock = now + 700; }
+    } else { if (now < wLock) return; wAcc = 0; rs.scrollTop += e.deltaY; }
+  }
+}, { passive:false });
+
+// 语音键：长按说话，点按对话
+const mic = $('.micbtn'), vo = $('.vo'), aura = $('.aura'), vdim = $('.vdim'), chat = $('.chat');
+let lp = null, voiceOn = false, typer = null, cancel = false, y0 = 0;
+function startVoice() {
+  voiceOn = true; cancel = false; mic.classList.add('listen');
+  vo.className = 'vo on'; vo.innerHTML = voiceIn('listen', ''); aura.classList.add('on'); vdim.classList.add('on');
+  let k = 0; typer = setInterval(() => { k++; const t = vo.querySelector('.txt'); if (t) t.innerHTML = VOICE_TEXT.slice(0, k) + '<span class="cur"></span>'; if (k >= VOICE_TEXT.length) clearInterval(typer); }, 110);
+}
+function endVoice(save) {
+  clearInterval(typer); mic.classList.remove('listen'); aura.classList.remove('on'); voiceOn = false;
+  if (save) { vo.classList.add('saved'); vo.innerHTML = voiceIn('saved', VOICE_TEXT); setTimeout(() => { vo.className = 'vo'; vdim.classList.remove('on'); }, 1500); }
+  else { vo.className = 'vo'; vdim.classList.remove('on'); }
+}
+mic.addEventListener('pointerdown', e => { e.preventDefault(); mic.setPointerCapture(e.pointerId); mic.classList.add('press'); y0 = e.clientY; lp = setTimeout(startVoice, 350); });
+mic.addEventListener('pointermove', e => {
+  if (!voiceOn) return;
+  const c = y0 - e.clientY > 50;
+  if (c !== cancel) { cancel = c; vo.classList.toggle('cancel', c); const l = vo.querySelector('.lab'); if (l) l.textContent = c ? '松手取消' : '正在听…'; }
+});
+mic.addEventListener('pointerup', () => {
+  clearTimeout(lp); mic.classList.remove('press');
+  if (voiceOn) endVoice(!cancel); else openChat(true);
+});
+mic.addEventListener('contextmenu', e => e.preventDefault());
+
+function openChat(o) { chat.classList.remove('drag'); chat.style.transform = ''; chat.classList.toggle('open', o); }
+let cg = null;
+chat.addEventListener('pointerdown', e => {
+  if (!e.target.closest('.upgrab, .ch')) return;
+  cg = { y:e.clientY, t:performance.now() }; chat.setPointerCapture(e.pointerId);
+});
+chat.addEventListener('pointermove', e => {
+  if (!cg) return; const dy = Math.min(0, e.clientY - cg.y);
+  chat.classList.add('drag'); chat.style.transform = `translateY(${dy}px)`;
+});
+chat.addEventListener('pointerup', e => {
+  if (!cg) return; const dy = e.clientY - cg.y, v = dy / Math.max(1, performance.now() - cg.t);
+  const tap = Math.abs(dy) < 5 && e.target.closest('.upgrab');
+  openChat(!(dy < -80 || v < -.45 || tap)); cg = null;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openChat(false); });
+// 点建议，追加一段示例对话
+const ANS = {
+  '这周我做了什么': ['本周记录 14 条，主要是三件事：报名材料（12/13 整理好，表还没交）、新日志工具体验（今天第 7 天）、吉他练习 3 次。', ['12/13 记录','12/16 记录','12/18 记录']],
+  '最近在纠结什么': ['最近两次提到要不要给新日志工具改版：12/08 说“先体验一周再考虑”，12/17 说“界面有点乱，但能用”。还没做决定。', ['12/08 记录','12/17 记录']],
+  '上次说要改版是哪天': ['12/08 11:05：“新日志工具先体验一周，再考虑改版。”', ['12/08 记录']],
+};
+$('.sugg').addEventListener('click', e => {
+  const s = e.target.closest('span'); if (!s) return;
+  const q = s.textContent, [a, c] = ANS[q], box = $('.msgs');
+  box.insertAdjacentHTML('beforeend', `<div class="mu">${q}</div><div class="ma tmp"><div class="bub typing"><i></i><i></i><i></i></div></div>`);
+  box.scrollTop = box.scrollHeight;
+  setTimeout(() => {
+    box.querySelector('.tmp').outerHTML = `<div class="ma"><div class="bub">${a}</div><div class="cites">${c.map(x=>`<span class="cite">${I('doc')}${x}</span>`).join('')}</div></div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 900);
+});
+</script>
+</body>
+</html>

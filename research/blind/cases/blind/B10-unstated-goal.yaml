@@ -1,0 +1,10 @@
+id: B10
+title: 记录没说出目标名，仍要接住明早的补做
+tags: [unstated_goal, colloquial_typo]
+steps:
+  - {at: "2027-10-04 08:00", op: goal, key: g1, title: "通过 CPA 考试"}
+  - {at: "2027-10-04 23:00", op: record, key: r1, text: "财管今晚只刷了十道题，太困了，明早补完第三章"}
+  - {at: "2027-10-05 07:00", op: check, key: c1}
+expect:
+  c1:
+    present: [{match: "第三章|财管", sources: [r1]}]

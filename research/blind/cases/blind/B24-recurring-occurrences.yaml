@@ -1,0 +1,20 @@
+id: B24
+title: 同一计划的两次发生各自独立
+tags: [completion, weekday]
+steps:
+  - {at: "2027-12-13 08:00", op: record, key: r1, text: "这周三和周五各跑步30分钟"}
+  - {at: "2027-12-15 07:00", op: check, key: c1}
+  - {at: "2027-12-15 20:00", op: record, key: r2, text: "今天跑完了30分钟"}
+  - {at: "2027-12-15 20:30", op: check, key: c2}
+  - {at: "2027-12-16 07:00", op: check, key: c3}
+  - {at: "2027-12-17 07:00", op: check, key: c4}
+expect:
+  c1:
+    present: [{match: 跑步, sources: [r1]}]
+  c2:
+    present: [{match: 跑步, status: done, sources: [r2]}]
+  c3:
+    absent: [{match: 跑步, kind: premature}]
+  c4:
+    why: 周三的完成不能消费周五那次
+    present: [{match: 跑步, status: pending, sources: [r1]}]

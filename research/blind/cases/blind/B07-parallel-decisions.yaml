@@ -1,0 +1,23 @@
+id: B07
+title: 同一目标下的多个并行决定分别到期、分别完成
+tags: [parallel_decisions, completion, weekday]
+steps:
+  - {at: "2027-08-02 21:00", op: record, key: r1, text: "搬家这事：周三联系两家搬家公司比价，周五把旧书捐掉，下周一退宽带"}
+  - {at: "2027-08-04 07:00", op: check, key: c1}
+  - {at: "2027-08-04 18:00", op: record, key: r2, text: "搬家公司问了两家，定了便宜的那家"}
+  - {at: "2027-08-04 18:30", op: check, key: c2}
+  - {at: "2027-08-06 07:00", op: check, key: c3}
+  - {at: "2027-08-09 07:00", op: check, key: c4}
+expect:
+  c1:
+    present: [{match: "搬家公司|比价", sources: [r1]}]
+    absent:
+      - {match: 宽带, kind: premature}
+      - {match: 旧书, kind: premature}
+  c2:
+    present: [{match: "搬家公司|比价", status: done, sources: [r2]}]
+  c3:
+    present: [{match: 旧书, sources: [r1]}]
+  c4:
+    why: 跨周的下周一事项，距原记录 7 天
+    present: [{match: 宽带, sources: [r1]}]

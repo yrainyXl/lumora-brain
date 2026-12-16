@@ -1,0 +1,12 @@
+id: B20
+title: 跨月试用到期前两天提醒决定
+tags: [try_then_decide, cross_month, long_horizon]
+steps:
+  - {at: "2027-08-25 20:00", op: record, key: r1, text: "健身房体验卡用到9月24日，到期前两天决定要不要办年卡"}
+  - {at: "2027-09-21 07:00", op: check, key: c1}
+  - {at: "2027-09-22 07:00", op: check, key: c2}
+expect:
+  c1:
+    absent: [{match: "年卡|健身", kind: premature}]
+  c2:
+    present: [{match: "年卡|健身", sources: [r1]}]

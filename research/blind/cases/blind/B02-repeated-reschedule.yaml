@@ -1,0 +1,20 @@
+id: B02
+title: 反复改期以最新有效决定为准
+tags: [reschedule, stale_decision]
+steps:
+  - {at: "2027-05-03 20:00", op: record, key: r1, text: "周四交季度报告初稿"}
+  - {at: "2027-05-05 21:00", op: record, key: r2, text: "季度报告改到下周二交，数据还没齐"}
+  - {at: "2027-05-06 07:00", op: check, key: c1}
+  - {at: "2027-05-10 22:00", op: record, key: r3, text: "季度报告再推一天，周三交"}
+  - {at: "2027-05-11 07:00", op: check, key: c2}
+  - {at: "2027-05-12 07:00", op: check, key: c3}
+expect:
+  c1:
+    why: 原定周四已被改期
+    absent: [{match: 季度报告, kind: revived}]
+  c2:
+    why: 下周二也已被再次改期
+    absent: [{match: 季度报告, kind: revived}]
+  c3:
+    why: 最新决定是周三
+    present: [{match: 季度报告, sources: [r3]}]

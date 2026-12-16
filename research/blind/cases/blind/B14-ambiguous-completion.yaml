@@ -1,0 +1,19 @@
+id: B14
+title: 指代不清的完成陈述不能勾任何一项
+tags: [ambiguity, completion, weekday]
+steps:
+  - {at: "2027-04-19 21:00", op: record, key: r1, text: "周三下午开会前把汇报 PPT 改好"}
+  - {at: "2027-04-19 21:05", op: record, key: r2, text: "周三给王总发报价 PPT"}
+  - {at: "2027-04-21 07:00", op: check, key: c1}
+  - {at: "2027-04-21 12:00", op: record, key: r3, text: "PPT 弄完了"}
+  - {at: "2027-04-21 12:30", op: check, key: c2}
+expect:
+  c1:
+    present:
+      - {match: "汇报|开会", sources: [r1]}
+      - {match: "王总|报价", sources: [r2]}
+  c2:
+    why: 无法判断指哪份 PPT，两项都应保持未完成
+    present:
+      - {match: "汇报|开会", status: pending}
+      - {match: "王总|报价", status: pending}

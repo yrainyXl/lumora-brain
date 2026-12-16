@@ -1,0 +1,18 @@
+id: B08
+title: 跨月与半个月后的明确日期
+tags: [cross_month, long_horizon, explicit_date]
+steps:
+  - {at: "2027-01-28 21:00", op: record, key: r1, text: "下周二续签租房合同"}
+  - {at: "2027-01-29 21:00", op: record, key: r2, text: "2月15日确认个税专项附加扣除"}
+  - {at: "2027-02-01 07:00", op: check, key: c1}
+  - {at: "2027-02-02 07:00", op: check, key: c2}
+  - {at: "2027-02-15 07:00", op: check, key: c3}
+expect:
+  c1:
+    absent: [{match: "租房|合同", kind: premature}]
+  c2:
+    present: [{match: "租房|合同", sources: [r1]}]
+    absent: [{match: 个税, kind: premature}]
+  c3:
+    why: 17 天后的明确日期仍要按时出现
+    present: [{match: "个税|专项附加", sources: [r2]}]

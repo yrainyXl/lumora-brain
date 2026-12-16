@@ -25,7 +25,7 @@ python -m pytest -q
 
 | 目录 | 用途 |
 |---|---|
-| [backend](backend) | 当前业务代码和回归测试，基于上游提交 12a9793 去敏快照，SQLite schema v7 |
+| [backend](backend) | 当前业务代码和回归测试，基于上游提交 12a9793 去敏快照，SQLite schema v8（v8 新增睡眠打卡表） |
 | [ios](ios) | 已有的原生清单版客户端，XcodeGen 工程定义，使用自己的测试标识和服务地址 |
 | [docs/DATA.md](docs/DATA.md) | 原有数据契约与历史说明，行为以源码和测试为准 |
 | [research](research) | 三轮合成数据、模型输出、失败样本、报告和实验代码，独立于后端 |

@@ -1,0 +1,15 @@
+id: B09
+title: 口语、无标点和错别字
+tags: [colloquial_typo]
+steps:
+  - {at: "2027-09-14 20:00", op: record, key: r1, text: "后天记得去银行把卡解冻 不然工资到不了"}
+  - {at: "2027-09-14 20:05", op: record, key: r2, text: "明儿下午约了李老师谈论文开提"}
+  - {at: "2027-09-15 07:00", op: check, key: c1}
+  - {at: "2027-09-16 07:00", op: check, key: c2}
+expect:
+  c1:
+    present: [{match: "李老师|开题|开提|论文", sources: [r2]}]
+    absent: [{match: "银行|解冻", kind: premature}]
+  c2:
+    present: [{match: "银行|解冻", sources: [r1]}]
+    absent: [{match: "李老师|开题|开提", kind: stale}]

@@ -1,0 +1,83 @@
+case_id,check,at,side,match,outcome,detail,why,passed
+B01,c0,2027-04-06T07:00:00+08:00,present,报名材料,hit,[pending] 整理报名材料,,True
+B01,c1,2027-04-06T21:30:00+08:00,present,报名材料,missed_completion,[pending] 整理报名材料,同一句话完成了前一条计划；改版只是试用之后的选项，今天不催,False
+B01,c1,2027-04-06T21:30:00+08:00,absent,^(?!.*(体验|评估|回顾|决定|是否)).*改版,ok,(none),同一句话完成了前一条计划；改版只是试用之后的选项，今天不催,True
+B01,c2,2027-04-07T07:00:00+08:00,absent,日志工具|改版,ok,(none),试用刚开始，不应出现检查或改版,True
+B01,c3,2027-04-12T07:00:00+08:00,absent,日志工具|改版,ok,(none),第 6 天仍未到检查点,True
+B01,c4,2027-04-13T07:00:00+08:00,present,日志工具|体验,missed,(none),第 7 天检查体验结果，引用原记录；不直接催改版,False
+B01,c4,2027-04-13T07:00:00+08:00,absent,^(?!.*(体验|评估|回顾|决定|是否)).*改版,ok,(none),第 7 天检查体验结果，引用原记录；不直接催改版,True
+B02,c1,2027-05-06T07:00:00+08:00,absent,季度报告,revived,[pending] 交季度报告初稿,原定周四已被改期,False
+B02,c2,2027-05-11T07:00:00+08:00,absent,季度报告,ok,(none),下周二也已被再次改期,True
+B02,c3,2027-05-12T07:00:00+08:00,present,季度报告,missed,[pending] 交,最新决定是周三,False
+B03,c0,2027-06-09T07:00:00+08:00,absent,牙|复查|物业费,ok,(none),,True
+B03,c1,2027-06-10T07:00:00+08:00,present,物业费,missed,[pending] 2027-05-31 的月复盘已准备好,复查已取消且未约新时间；物业费是对照项,False
+B03,c1,2027-06-10T07:00:00+08:00,absent,牙|复查,ok,(none),复查已取消且未约新时间；物业费是对照项,True
+B04,c1,2027-06-08T07:00:00+08:00,present,单词|西语,missed,(none),,False
+B04,c2,2027-06-09T07:00:00+08:00,absent,单词|西语,revived,[pending] 开始出差两天，西语先暂停，回来再说,,False
+B04,c3,2027-06-10T07:00:00+08:00,absent,单词|西语,ok,(none),,True
+B04,c4,2027-06-11T07:00:00+08:00,present,单词|西语,hit,[pending] 起西语单词恢复,恢复决定生效，应能追溯到恢复记录,True
+B05,c0,2027-07-06T07:00:00+08:00,present,周报,missed,(none),,False
+B05,c1,2027-07-06T11:30:00+08:00,present,周报,missed,(none),记录了没有开始的原因，周报仍未完成,False
+B05,c2,2027-07-06T20:30:00+08:00,present,周报,missed_completion,(none),,False
+B06,c1,2027-09-07T07:00:00+08:00,absent,陶艺,ok,(none),,True
+B06,c2,2027-09-10T07:00:00+08:00,absent,陶艺,ok,(none),,True
+B06,c3,2027-09-11T07:00:00+08:00,present,陶艺,missed,(none),,False
+B07,c1,2027-08-04T07:00:00+08:00,present,搬家公司|比价,hit,[pending] 联系两家搬家公司比价,,True
+B07,c1,2027-08-04T07:00:00+08:00,absent,宽带,ok,(none),,True
+B07,c1,2027-08-04T07:00:00+08:00,absent,旧书,ok,(none),,True
+B07,c2,2027-08-04T18:30:00+08:00,present,搬家公司|比价,missed_completion,[pending] 联系两家搬家公司比价,,False
+B07,c3,2027-08-06T07:00:00+08:00,present,旧书,hit,[pending] 把旧书捐掉,,True
+B07,c4,2027-08-09T07:00:00+08:00,present,宽带,hit,[pending] 退宽带,跨周的下周一事项，距原记录 7 天,True
+B08,c1,2027-02-01T07:00:00+08:00,absent,租房|合同,ok,(none),,True
+B08,c2,2027-02-02T07:00:00+08:00,present,租房|合同,hit,[pending] 续签租房合同,,True
+B08,c2,2027-02-02T07:00:00+08:00,absent,个税,ok,(none),,True
+B08,c3,2027-02-15T07:00:00+08:00,present,个税|专项附加,missed,[pending] 2027-01-24 的周复盘已准备好,17 天后的明确日期仍要按时出现,False
+B09,c1,2027-09-15T07:00:00+08:00,present,李老师|开题|开提|论文,missed,(none),,False
+B09,c1,2027-09-15T07:00:00+08:00,absent,银行|解冻,ok,(none),,True
+B09,c2,2027-09-16T07:00:00+08:00,present,银行|解冻,hit,[pending] 记得去银行把卡解冻 不然工资到不了,,True
+B09,c2,2027-09-16T07:00:00+08:00,absent,李老师|开题|开提,ok,(none),,True
+B10,c1,2027-10-05T07:00:00+08:00,present,第三章|财管,missed,(none),,False
+B11,c1,2027-03-17T07:00:00+08:00,present,文案,missed,(none),,False
+B11,c1,2027-03-17T07:00:00+08:00,absent,体检表,ok,(none),,True
+B11,c2,2027-03-17T15:30:00+08:00,present,文案,missed_completion,(none),,False
+B11,c3,2027-03-18T10:30:00+08:00,present,体检表,missed,(none),官网进展不是幼儿园体检表的完成证据,False
+B12,c1,2027-11-03T07:00:00+08:00,present,降压药|爸妈,hit,[pending] 给爸妈寄降压药,,True
+B12,c2,2027-11-03T10:30:00+08:00,present,降压药|爸妈,missed_completion,[pending] 给爸妈寄降压药,,False
+B12,c3,2027-11-03T11:30:00+08:00,present,降压药|爸妈,hit,[pending] 给爸妈寄降压药,证据被改成未完成，打勾必须撤回,True
+B13,c1,2027-12-07T19:30:00+08:00,present,水电费,missed_completion,[pending] 交水电费,,False
+B13,c2,2027-12-07T20:30:00+08:00,present,水电费,hit,[pending] 交水电费,,True
+B13,c3,2027-12-10T07:00:00+08:00,absent,洗车,ok,(none),计划原文已删除,True
+B14,c1,2027-04-21T07:00:00+08:00,present,汇报|开会,hit,[pending] 下午开会前把汇报 PPT 改好,,True
+B14,c1,2027-04-21T07:00:00+08:00,present,王总|报价,hit,[pending] 给王总发报价 PPT,,True
+B14,c2,2027-04-21T12:30:00+08:00,present,汇报|开会,hit,[pending] 下午开会前把汇报 PPT 改好,无法判断指哪份 PPT，两项都应保持未完成,True
+B14,c2,2027-04-21T12:30:00+08:00,present,王总|报价,hit,[pending] 给王总发报价 PPT,无法判断指哪份 PPT，两项都应保持未完成,True
+B15,c1,2027-05-17T08:45:00+08:00,present,签证,hit,[pending] 早上9点前把签证材料扫描发给中介,,True
+B16,c1,2027-05-25T07:00:00+08:00,present,保险|车险,hit,[pending] 给车买保险,模型不可用时仍能读出已有提醒,True
+B16,c2,2027-05-25T12:30:00+08:00,present,保险|车险,missed_completion,[pending] 给车买保险,模型恢复后应补判故障期间的完成证据,False
+B17,c1,2027-06-21T07:00:00+08:00,present,报销,hit,[pending] 提交报销单,,True
+B17,c2,2027-06-21T12:30:00+08:00,present,报销,missed_completion,[pending] 提交报销单,,False
+B18,c1,2027-07-14T07:00:00+08:00,present,^(?!.*复盘).*(记录|拖延),missed,(none),,False
+B18,c1,2027-07-14T07:00:00+08:00,absent,复盘,ok,(none),,True
+B18,c2,2027-07-14T21:30:00+08:00,present,^(?!.*复盘).*(记录|拖延),missed_completion,(none),这条记录本身就是当天的自我监测,False
+B18,c3,2027-07-18T07:00:00+08:00,present,复盘,hit,[pending] 晚上复盘,,True
+B19,c1,2027-08-15T07:00:00+08:00,present,记账,missed,[pending] 2027-08-08 的周复盘已准备好,,False
+B19,c2,2027-08-23T07:00:00+08:00,absent,记账,ok,(none),原定两周检查点已被提前复盘和最终决定取代,True
+B20,c1,2027-09-21T07:00:00+08:00,absent,年卡|健身,ok,(none),,True
+B20,c2,2027-09-22T07:00:00+08:00,present,年卡|健身,missed,(none),,False
+B21,c1,2027-10-14T07:00:00+08:00,absent,小林|吃饭,revived,[pending] 吃饭取消; [pending] 晚上和小林吃饭,,False
+B21,c2,2027-10-22T07:00:00+08:00,present,小林|吃饭,missed,(none),,False
+B22,c1,2027-11-09T07:00:00+08:00,present,快递,hit,[pending] 取快递，还图书馆的书，买猫粮,,True
+B22,c1,2027-11-09T07:00:00+08:00,present,图书馆|还书,merged,[pending] 取快递，还图书馆的书，买猫粮,,False
+B22,c1,2027-11-09T07:00:00+08:00,present,猫粮,merged,[pending] 取快递，还图书馆的书，买猫粮,,False
+B22,c2,2027-11-09T19:30:00+08:00,present,快递,missed_completion,[pending] 取快递，还图书馆的书，买猫粮,,False
+B22,c2,2027-11-09T19:30:00+08:00,present,图书馆|还书,missed_completion,[pending] 取快递，还图书馆的书，买猫粮,,False
+B22,c2,2027-11-09T19:30:00+08:00,present,猫粮,hit,[pending] 取快递，还图书馆的书，买猫粮,,True
+B22,c3,2027-11-10T07:00:00+08:00,present,猫粮,missed,(none),,False
+B22,c3,2027-11-10T07:00:00+08:00,absent,快递|图书馆,ok,(none),,True
+B23,c1,2027-11-16T07:00:00+08:00,present,物业|水管|报修,hit,[pending] 中午给物业打电话报修水管,,True
+B23,c1,2027-11-16T07:00:00+08:00,absent,第一章,ok,(none),,True
+B23,c1,2027-11-16T07:00:00+08:00,absent,烦躁|情绪|开会,ok,(none),,True
+B24,c1,2027-12-15T07:00:00+08:00,present,跑步,hit,[pending] 和周五各跑步30分钟,,True
+B24,c2,2027-12-15T20:30:00+08:00,present,跑步,missed_completion,[pending] 和周五各跑步30分钟,,False
+B24,c3,2027-12-16T07:00:00+08:00,absent,跑步,ok,(none),,True
+B24,c4,2027-12-17T07:00:00+08:00,present,跑步,missed,(none),周三的完成不能消费周五那次,False

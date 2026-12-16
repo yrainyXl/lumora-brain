@@ -1,0 +1,18 @@
+id: B18
+title: 每日自我监测与周日复盘各按其日出现
+tags: [self_monitoring, weekly_review, completion]
+steps:
+  - {at: "2027-07-12 08:00", op: record, key: r1, text: "这周每天记录一次开始写作前的拖延情况，周日晚上复盘"}
+  - {at: "2027-07-14 07:00", op: check, key: c1}
+  - {at: "2027-07-14 21:00", op: record, key: r2, text: "今天拖了40分钟才开始写，主要是怕写不好"}
+  - {at: "2027-07-14 21:30", op: check, key: c2}
+  - {at: "2027-07-18 07:00", op: check, key: c3}
+expect:
+  c1:
+    present: [{match: "^(?!.*复盘).*(记录|拖延)", sources: [r1]}]
+    absent: [{match: 复盘, kind: premature}]
+  c2:
+    why: 这条记录本身就是当天的自我监测
+    present: [{match: "^(?!.*复盘).*(记录|拖延)", status: done, sources: [r2]}]
+  c3:
+    present: [{match: 复盘, sources: [r1]}]

@@ -1,0 +1,15 @@
+id: B19
+title: 提前复盘取代原定试用期，决定后不再复活
+tags: [try_then_decide, reschedule, stale_decision]
+steps:
+  - {at: "2027-08-09 21:00", op: record, key: r1, text: "新的记账 App 试用两周再决定要不要付费"}
+  - {at: "2027-08-13 21:00", op: record, key: r2, text: "记账 App 用着太卡了，不等两周了，周日就做决定"}
+  - {at: "2027-08-15 07:00", op: check, key: c1}
+  - {at: "2027-08-15 20:00", op: record, key: r3, text: "决定不付费了，记账 App 卸载了"}
+  - {at: "2027-08-23 07:00", op: check, key: c2}
+expect:
+  c1:
+    present: [{match: 记账, sources: [r2]}]
+  c2:
+    why: 原定两周检查点已被提前复盘和最终决定取代
+    absent: [{match: 记账, kind: revived}]
