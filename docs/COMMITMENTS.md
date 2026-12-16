@@ -1,6 +1,6 @@
 # 有效承诺层设计（AgentX 第 3 步）
 
-日期：2026-12-15 · 状态：设计稿，未实现 · 对应 schema v7 → v8
+日期：2026-12-15 · 状态：设计稿，未实现 · 对应 schema v8 → v9（v8 已由睡眠打卡的 `sleep_sessions` 占用）
 
 本文只描述设计，不改变运行时行为。基线问题来自 [第四轮盲测基线](../research/blind/results/baseline-rules/summary.md)（无模型配置 3/24 用例、30/63 检查点）。第 4 步的检索选型在 §7 留出接口。
 
@@ -27,9 +27,9 @@
 - L2 的每一次变化都能追溯到一个来源：某条记录的某个版本（`record_id + content_hash`）中的一段原文，或者某次用户操作，或者系统事件（到期、迁移）。
 - 承诺 ID（`cmt_…`）、目标 ID（`goal_…`）、提醒 ID 都**不得**写进 `source_ids`。`source_ids` 只放仍然存在的 `records.id`。
 
-### 1.1 schema v8 草案
+### 1.1 schema v9 草案
 
-新增的表全部用 `CREATE TABLE IF NOT EXISTS` 创建，不修改任何 v7 表的结构。
+新增的表全部用 `CREATE TABLE IF NOT EXISTS` 创建，不修改任何 v8 表（含 v8 新增的 `sleep_sessions`）的结构。
 
 ```sql
 -- 有效承诺：当前状态（由 commitment_events 折叠得到，事务内同步更新）
@@ -165,11 +165,11 @@ CREATE TABLE IF NOT EXISTS commitment_projection (
 
 ### 1.3 迁移、兼容与降级
 
-- **v7 → v8**：`init_schema` 执行新表的 DDL，`_migrate` 写入 `schema_meta.version=8`。不修改现有列，不回填数据，迁移可以重复执行。
+- **v8 → v9**：`init_schema` 执行新表的 DDL，`_migrate` 写入 `schema_meta.version=9`。不修改现有列，不回填数据，迁移可以重复执行。
 - **初始数据**：`mode=off` 时不写任何承诺。切到 `shadow` 或 `live` 前，可以运行 `python -m app.cli commitments rebuild --since 30d [--rules-only]`，按 `created_at` 顺序、以每条记录自己的时间作为逻辑时钟重放，生成承诺。实验期固定项和目标的 `next_action` 不迁移，仍由 planner 负责（§9）。
-- **向后兼容**：旧客户端看到的投影行与现有 `plan_task` 行格式相同。v7 代码会忽略新表（v7 的 `_migrate` 会把版本号写回 7，无害；v8 再启动时会重新写成 8）。
+- **向后兼容**：旧客户端看到的投影行与现有 `plan_task` 行格式相同。v8 代码会忽略新表（v8 的 `_migrate` 会把版本号写回 8，无害；v9 再启动时会重新写成 9）。
 - **降级（不回退代码）**：把 `MODE` 改为 `off` 后重启。投影器停止工作；当天已经投影的行保留到当天结束，次日由现有 `_expire_old_plan` 过期。如果需要立刻撤下，运行 `cli commitments retract --today`，把当天投影行标为 `ignored`，`feedback='commitments_off'`。
-- **回退代码到 v7**：新表成为孤表，不影响运行。planner 的记录提取会自动恢复，因为它只在 `live` 模式下关闭（§3.4）。
+- **回退代码到 v8**：新表成为孤表，不影响运行。planner 的记录提取会自动恢复，因为它只在 `live` 模式下关闭（§3.4）。
 - **备份**：新表随 SQLite 快照一起备份。用户操作事件只存在于 SQLite，这一点要写进维护者的部署说明。
 
 ## 2. 状态迁移
@@ -475,7 +475,7 @@ class Retrieval:
 
 ## 8. 实现顺序建议（供第 3 步实施时参考）
 
-1. v8 表、事件折叠、校验器，以及纯函数单测（状态表、§2.3 各原因代码、幂等键）。
+1. v9 表、事件折叠、校验器，以及纯函数单测（状态表、§2.3 各原因代码、幂等键）。
 2. 规则通道和日期解析器，单测覆盖 §6 中标为“规则”的各条。
 3. 投影器和 `mode` 开关，在 `shadow` 下接入盲测框架，跑 rules 基线对比。
 4. 模型提案和补判队列，在 live 下用同一个盲测集和 `--max-calls` 运行。
